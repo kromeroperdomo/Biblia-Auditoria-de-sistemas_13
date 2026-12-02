@@ -11,10 +11,10 @@ Aplicación web progresiva (PWA) de consulta rápida diseñada exclusivamente pa
 *   **Modo Offline:** Arquitectura PWA que permite la consulta de la base de datos normativa en entornos sin conexión a internet.
 
 ## 🛠️ Stack Tecnológico
-*   **Frontend:** HTML5, CSS3 (Vanilla)
-*   **Lógica y Motor de Búsqueda:** JavaScript (ES6)
-*   **Base de Datos:** Estructura JSON local (`normatividad.json`)
-*   **Arquitectura:** PWA (Progressive Web App)
+*   **Frontend:** HTML5, CSS3
+*   **Lógica y Motor de Búsqueda:** JavaScript 
+*   **Base de Datos:** Estructura JSON local 
+*   **Arquitectura:** PWA
 
 ## 🚀 Instrucciones de Ejecución Local
 1. Clona este repositorio en tu máquina local:
