@@ -239,3 +239,44 @@ body {
     border-left: 2px solid var(--gold-accent);
     padding-left: 10px;
 }
+/* ESTILOS PARA CATEGORÍAS Y SUBCATEGORÍAS (ACORDEÓN) */
+.category-group {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.category-btn {
+    width: 100%;
+    text-align: left;
+    background: rgba(212, 175, 55, 0.05);
+    color: var(--gold-accent);
+    border: 1px solid var(--border-color);
+    padding: 12px 15px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    border-radius: 4px;
+    transition: background 0.3s;
+}
+
+.category-btn:hover {
+    background: rgba(212, 175, 55, 0.15);
+}
+
+.subcategories-container {
+    display: none; /* Ocultas por defecto */
+    padding: 15px;
+    border: 1px solid var(--border-color);
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+    background-color: rgba(0, 0, 0, 0.1);
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Esta clase se añade con JS al hacer clic en la categoría */
+.subcategories-container.show-subs {
+    display: flex;
+}
