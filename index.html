@@ -5,11 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Biblia de Auditoría de Sistemas | Grupo 13</title>
     <link rel="stylesheet" href="css/style.css">
-    <!-- instalable PWA -->
     <link rel="manifest" href="manifest.json">
 </head>
 <body>
     <header class="header">
+        <!--Tema -->
+        <button id="themeToggle" class="theme-toggle" aria-label="Cambiar Tema">🌓 Cambiar Modo</button>
+        
         <h1>Biblia de Auditoría de Sistemas</h1>
         <p class="subtitle">Marco Legal Colombiano aplicable a TI y NIIF</p>
         
@@ -20,26 +22,41 @@
     </header>
 
     <main class="main-content">
-        <section id="keywords-panel" class="keywords-panel">
-            <h2>Índice Estratégico de Auditoría</h2>
-            <div id="keywords-container" class="keywords-grid">
-                <!-- 25 Tags con JS -->
+        <!-- Desplegable para el Índice -->
+        <section class="keywords-dropdown-section">
+            <button id="dropdownBtn" class="dropdown-btn">
+                📑 Índice Estratégico de Categorías ▼
+            </button>
+            <div id="keywords-container" class="keywords-grid dropdown-content">
+                <!-- JS 25 Tags aquí -->
             </div>
         </section>
 
         <section id="results-panel" class="results-panel">
-            <!-- fichas de auditoría estructuradas -->
+            <!-- fichas de auditoría -->
         </section>
     </main>
 
+    <!-- Footer créditos del equipo -->
+    <footer class="footer">
+        <p>Desarrollado por Grupo 13:</p>
+        <ul>
+            <li>ING Cristian Amaury Romero Perdomo</li>
+            <li>ING Carlos Daniel Sarabia Sarmiento</li>
+            <li>ING Dairo Ignacio Rodríguez Blandón</li>
+            <li>ING Andrés David Sarmiento Gómez</li>
+            <li>ING Wber Arbey Vallejo</li>
+            <li>ING Harold Yesid Gereda Santander</li>
+        </ul>
+    </footer>
+
     <script src="js/app.js"></script>
     
-    <!-- Registro del Service Worker para el modo Offline -->
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('./sw.js')
-                    .then(reg => console.log('Service Worker registrado con éxito', reg))
+                    .then(reg => console.log('Service Worker registrado con éxito'))
                     .catch(err => console.error('Error al registrar el Service Worker', err));
             });
         }
