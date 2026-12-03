@@ -1,9 +1,21 @@
+/* VARIABLES GLOBALES */
 :root {
-    --bg-color: #0B132B; /* Azul marino solemne */
-    --panel-bg: #1C2541; /* Fondo de tarjetas */
-    --gold-accent: #D4AF37; /* Dorado institucional */
-    --text-primary: #EAEAEA; /* Blanco humo para lectura técnica */
-    --text-secondary: #9BA4B5; /* Gris para normas */
+    --bg-color: #0B132B; 
+    --panel-bg: #1C2541; 
+    --gold-accent: #D4AF37; 
+    --text-primary: #EAEAEA; 
+    --text-secondary: #9BA4B5;
+    --border-color: rgba(212, 175, 55, 0.3);
+}
+
+/* VARIABLES MODO CLARO */
+body.light-mode {
+    --bg-color: #F0F2F5; /* Gris claro de fondo */
+    --panel-bg: #FFFFFF; /* Blanco para tarjetas */
+    --gold-accent: #B8860B; /* Dorado más oscuro para mejor lectura */
+    --text-primary: #2C3E50; /* Azul muy oscuro para textos */
+    --text-secondary: #596275; /* Gris para textos secundarios */
+    --border-color: rgba(184, 134, 11, 0.3);
 }
 
 * {
@@ -17,13 +29,34 @@ body {
     background-color: var(--bg-color);
     color: var(--text-primary);
     line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* BOTÓN CAMBIO DE TEMA */
+.theme-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: transparent;
+    color: var(--gold-accent);
+    border: 1px solid var(--gold-accent);
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+}
+.theme-toggle:hover {
+    background: var(--gold-accent);
+    color: var(--bg-color);
 }
 
 .header {
     text-align: center;
-    padding: 3rem 1rem;
+    padding: 4rem 1rem 3rem;
     border-bottom: 2px solid var(--gold-accent);
     background-color: var(--panel-bg);
+    position: relative;
 }
 
 .header h1 {
@@ -65,7 +98,7 @@ body {
 .search-container button {
     padding: 12px 25px;
     background-color: var(--gold-accent);
-    color: var(--bg-color);
+    color: #fff;
     border: none;
     border-radius: 4px;
     font-weight: bold;
@@ -81,23 +114,51 @@ body {
     max-width: 1000px;
     margin: 0 auto;
     padding: 2rem 1rem;
+    min-height: 50vh;
 }
 
-.keywords-panel h2 {
+/* ESTILOS DEL MENÚ DESPLEGABLE */
+.keywords-dropdown-section {
+    margin-bottom: 2rem;
+}
+
+.dropdown-btn {
+    width: 100%;
+    background-color: var(--panel-bg);
     color: var(--gold-accent);
-    margin-bottom: 1.5rem;
-    font-size: 1.3rem;
-    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
-    padding-bottom: 5px;
+    border: 1px solid var(--gold-accent);
+    padding: 15px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: 0.3s;
+}
+
+.dropdown-btn:hover {
+    background-color: rgba(212, 175, 55, 0.1);
+}
+
+.dropdown-content {
+    display: none; /* Oculto por defecto */
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-top: none;
+    padding: 20px;
+    border-radius: 0 0 4px 4px;
+    margin-top: -2px;
+}
+
+.dropdown-content.show {
+    display: flex; /* Se muestra al agregarle la clase 'show' desde JS */
 }
 
 .keywords-grid {
-    display: flex;
     flex-wrap: wrap;
     gap: 10px;
 }
 
-/* Estilo para los botones dorados del índice */
 .keyword-tag {
     background-color: transparent;
     color: var(--gold-accent);
@@ -111,22 +172,21 @@ body {
 
 .keyword-tag:hover {
     background-color: var(--gold-accent);
-    color: var(--bg-color);
+    color: #fff;
 }
 
+/* FICHAS DE RESULTADOS */
 .results-panel {
-    margin-top: 3rem;
     display: grid;
     gap: 20px;
 }
 
-/* Estilo para las fichas de resultados (Se generarán con JS) */
 .audit-card {
     background-color: var(--panel-bg);
     border-left: 5px solid var(--gold-accent);
     padding: 1.5rem;
     border-radius: 4px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
 .audit-card h3 {
@@ -146,5 +206,36 @@ body {
 
 .label {
     font-weight: bold;
-    color: #FFF;
+    color: var(--text-primary);
+}
+
+/* FOOTER (CRÉDITOS) */
+.footer {
+    background-color: var(--panel-bg);
+    border-top: 2px solid var(--gold-accent);
+    padding: 2rem;
+    text-align: center;
+    margin-top: 3rem;
+}
+
+.footer p {
+    color: var(--gold-accent);
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.footer ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.footer li {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    border-left: 2px solid var(--gold-accent);
+    padding-left: 10px;
 }
