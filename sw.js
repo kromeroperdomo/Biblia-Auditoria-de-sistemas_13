@@ -1,4 +1,4 @@
-const CACHE_NAME = 'auditoria-cache-v3';
+const CACHE_NAME = 'auditoria-cache-v5';
 const urlsToCache = [
   './',
   './index.html',
