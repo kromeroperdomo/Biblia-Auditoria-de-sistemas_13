@@ -914,11 +914,11 @@
     {
         "id": "C6-10",
         "palabra_clave": "Servicios en la nube",
-        "norma_numeral": "Circular Externa 005 de Superfinanciera (Buenas Prácticas Cloud) y Ley 1581.",
+        "norma_numeral": "Circular Externa 005 de Superfinanciera y Ley 1581.",
         "objetivo_control": "Garantizar la jurisdicción legal y la seguridad perimetral de la información almacenada en entornos IaaS, PaaS o SaaS.",
         "evidencia_esperada": [
             "Configuración de Multi-Factor Authentication (MFA) en consolas de administración Cloud.",
-            "Certificaciones de seguridad del proveedor (ej. SOC 2, ISO 27001)."
+            "Certificaciones de cumplimiento avaladas por autoridades locales o MinTIC."
         ],
         "prueba_tecnica": "Inspección de las políticas de acceso en la consola del proveedor Cloud (ej. AWS IAM) para asegurar el principio de menor privilegio.",
         "riesgo_asociado": "Exposición pública de buckets de almacenamiento debido a configuraciones de nube deficientes."
@@ -1011,7 +1011,7 @@
         "id": "C7-05",
         "palabra_clave": "Investigación vs desarrollo",
         "norma_numeral": "NIC 38 - Párrafos 54 y 57.",
-        "objetivo_control": "Asegurar que los gastos incurridos en la búsqueda de alternativas tecnológicas (Investigación) no se capitalicen, sino que vayan directo al gasto.",
+        "objetivo_control": "Asegurar que los gastos incurridos en la búsqueda de alternativas tecnológicas no se capitalicen, sino que vayan directo al gasto.",
         "evidencia_esperada": [
             "Informes de factibilidad, pruebas de concepto (PoC) y análisis de mercado.",
             "Acta formal de inicio de la fase de desarrollo avalada por gerencia."
@@ -1040,7 +1040,7 @@
             "Estudios técnicos anuales de vigencia tecnológica de los aplicativos.",
             "Documentación de ajustes contables por cambios en la estimación."
         ],
-        "prueba_tecnica": "Indagación a la dirección de TI sobre lenguajes o bases de datos obsoletas (ej. Visual FoxPro) que aún figuren con vida útil vigente contablemente.",
+        "prueba_tecnica": "Indagación a la dirección de TI sobre lenguajes o bases de datos obsoletas que aún figuren con vida útil vigente contablemente.",
         "riesgo_asociado": "Contabilizar un activo tecnológico que ya no es compatible ni utilizable en los procesos modernos de la empresa."
     },
     {
@@ -1059,7 +1059,7 @@
         "id": "C7-09",
         "palabra_clave": "Licencias de software",
         "norma_numeral": "NIC 38 / Marco Conceptual.",
-        "objetivo_control": "Clasificar correctamente las licencias de uso temporal (como gasto o prepagado) frente a las compras perpetuas (como intangibles).",
+        "objetivo_control": "Clasificar correctamente las licencias de uso temporal frente a las compras perpetuas (como intangibles).",
         "evidencia_esperada": [
             "Matrices de licencias SaaS (ej. Office 365, Zoom) registradas como gasto.",
             "Facturas de licencias perpetuas (ej. Oracle core) registradas como activo."
@@ -1130,7 +1130,7 @@
     {
         "id": "C8-01",
         "palabra_clave": "Objetivos de control",
-        "norma_numeral": "Ley 87 de 1993 (Objetivos del control interno).",
+        "norma_numeral": "Ley 87 de 1993 - Art. 2 (Objetivos del control interno).",
         "objetivo_control": "Establecer la meta de protección (confidencialidad, integridad, eficacia) que cada procedimiento tecnológico debe garantizar.",
         "evidencia_esperada": [
             "Manual de procesos de TI documentado con su objetivo claro.",
@@ -1142,7 +1142,7 @@
     {
         "id": "C8-02",
         "palabra_clave": "Riesgo tecnológico",
-        "norma_numeral": "Decreto 2420 de 2015 (NIA 315).",
+        "norma_numeral": "Ley 87 de 1993 - Art. 2 (Evaluación de riesgos).",
         "objetivo_control": "Identificar y evaluar los impactos financieros que pueden derivarse del uso, dependencia y fallos de los sistemas informáticos.",
         "evidencia_esperada": [
             "Mapas de calor de riesgo tecnológico.",
@@ -1154,7 +1154,7 @@
     {
         "id": "C8-03",
         "palabra_clave": "Riesgo operativo",
-        "norma_numeral": "Decreto 2420 de 2015 (Análisis del entorno).",
+        "norma_numeral": "Ley 87 de 1993 (Análisis del entorno).",
         "objetivo_control": "Prevenir fallas en la ejecución diaria de los procesos debido a caídas de red, software defectuoso o errores humanos en sistemas.",
         "evidencia_esperada": [
             "Controles de validación de campos en formularios de entrada (evitar errores tipográficos).",
@@ -1166,7 +1166,7 @@
     {
         "id": "C8-04",
         "palabra_clave": "Riesgo de cumplimiento",
-        "norma_numeral": "Decreto 2420 de 2015 (NIA 250 - Consideración de leyes y reglamentos).",
+        "norma_numeral": "Circular Básica Jurídica (Supersociedades) y Ley 87 de 1993.",
         "objetivo_control": "Garantizar que la arquitectura de software no viole la legislación vigente (DIAN, SIC, Mintrabajo).",
         "evidencia_esperada": [
             "Validación de actualización del algoritmo fiscal de nómina o facturación.",
@@ -1178,7 +1178,7 @@
     {
         "id": "C8-05",
         "palabra_clave": "Hallazgos",
-        "norma_numeral": "NIA 265 (Comunicación de deficiencias) / Ley 43 de 1990.",
+        "norma_numeral": "Ley 87 de 1993 - Art. 3 (Características del Control Interno).",
         "objetivo_control": "Documentar y reportar las debilidades significativas del sistema informático soportadas con evidencia irrefutable.",
         "evidencia_esperada": [
             "Informes preliminares de auditoría con la condición, criterio, causa y efecto.",
@@ -1190,14 +1190,14 @@
     {
         "id": "C8-06",
         "palabra_clave": "Evidencias",
-        "norma_numeral": "NIA 500 (Evidencia de auditoría) y Ley 527.",
-        "objetivo_control": "Recolectar archivos, logs o configuraciones que sean suficientes y adecuadas para sustentar una opinión de auditoría válida.",
+        "norma_numeral": "Código General del Proceso (Ley 1564 de 2012) - Art. 243 y Ley 527.",
+        "objetivo_control": "Recolectar archivos, logs o configuraciones que sean suficientes y adecuadas para sustentar un hallazgo judicial o administrativo.",
         "evidencia_esperada": [
-            "Capturas de pantalla con fecha y hora del servidor.",
+            "Capturas de pantalla con fecha y hora del servidor sincronizado.",
             "Exportación de logs en formato original (.csv, .txt, .xml) sin alteraciones."
         ],
         "prueba_tecnica": "Generación de hashes MD5/SHA256 de los archivos extraídos por el auditor para garantizar su inmutabilidad en los papeles de trabajo.",
-        "riesgo_asociado": "Nulidad del informe de auditoría por basarse en capturas de pantalla editables, rumores o datos insuficientes."
+        "riesgo_asociado": "Nulidad del informe de auditoría por basarse en capturas de pantalla editables, rumores o datos probatorios viciados."
     },
     {
         "id": "C8-07",
@@ -1238,7 +1238,7 @@
     {
         "id": "C8-10",
         "palabra_clave": "Matriz de riesgos",
-        "norma_numeral": "Decreto 2420 de 2015 (NIA 315).",
+        "norma_numeral": "Ley 87 de 1993 (Elementos del Sistema de Control).",
         "objetivo_control": "Centralizar la evaluación de probabilidad, impacto y mitigación de las fallas lógicas o de hardware que amenacen a la empresa.",
         "evidencia_esperada": [
             "Matriz Excel o software GRC actualizada.",
@@ -1250,7 +1250,7 @@
     {
         "id": "C8-11",
         "palabra_clave": "Cumplimiento normativo",
-        "norma_numeral": "NIA 250 / Ley 1273 / Ley 1581.",
+        "norma_numeral": "Ley 87 de 1993 / Ley 1273 / Ley 1581.",
         "objetivo_control": "Alinear la arquitectura de software, bases de datos y seguridad física para garantizar el acatamiento total de la ley colombiana.",
         "evidencia_esperada": [
             "Conceptos favorables emitidos por auditoría jurídica y de sistemas.",
@@ -1263,7 +1263,7 @@
         "id": "C8-12",
         "palabra_clave": "Segregación de funciones",
         "norma_numeral": "Ley 87 de 1993 / Marco Conceptual NIIF.",
-        "objetivo_control": "Dividir las tareas informáticas conflictivas para impedir que una persona (ej. programador) pueda modificar código, subirlo a producción y autorizar pagos.",
+        "objetivo_control": "Dividir las tareas informáticas conflictivas para impedir que un programador pueda modificar código, subirlo a producción y autorizar pagos.",
         "evidencia_esperada": [
             "Restricción técnica: Los desarrolladores no tienen claves del servidor productivo.",
             "Matriz de segregación incompatible (SoD) configurada en el ERP."
@@ -1280,14 +1280,14 @@
             "Scripts automatizados (SQL, Python, ACL) ejecutándose diariamente para buscar anomalías.",
             "Dashboards de alertas contables y de seguridad."
         ],
-        "prueba_tecnica": "Inspección de las reglas de auditoría continua en el SIEM o en los scripts, validando los parámetros de detección de comportamientos atípicos.",
+        "prueba_tecnica": "Inspección de las reglas de auditoría continua en los scripts, validando los parámetros de detección de comportamientos atípicos.",
         "riesgo_asociado": "Auditorías tardías que descubren los fraudes o errores informáticos meses después de que los recursos ya se han perdido."
     },
     {
         "id": "C8-14",
         "palabra_clave": "Pruebas de auditoría",
-        "norma_numeral": "Decreto 2420 de 2015 (NIA 330).",
-        "objetivo_control": "Diseñar e implementar procedimientos sustantivos y de cumplimiento (ej. recorridos lógicos) para verificar que el sistema hace lo que dice hacer.",
+        "norma_numeral": "Ley 87 de 1993 - Art. 2 (Sistemas de evaluación).",
+        "objetivo_control": "Diseñar e implementar procedimientos sustantivos y de cumplimiento para verificar que el sistema hace estrictamente lo que fue programado para hacer.",
         "evidencia_esperada": [
             "Papeles de trabajo digitales con marcas de auditoría.",
             "Memorias de cálculo y scripts empleados para la revisión masiva de datos."
@@ -1296,3 +1296,4 @@
         "riesgo_asociado": "Emisión de una opinión de auditoría infundada que oculte debilidades graves a la gerencia de la compañía."
     }
 ]
+   
