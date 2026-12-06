@@ -370,5 +370,929 @@
         ],
         "prueba_tecnica": "Intento de modificación o borrado de un archivo de log desde la cuenta de un administrador de base de datos para confirmar restricciones de sistema.",
         "riesgo_asociado": "Borrado de huellas por parte de atacantes tras comprometer un servidor."
+    },
+    {
+        "id": "C3-01",
+        "palabra_clave": "Acceso abusivo",
+        "norma_numeral": "Ley 1273 de 2009 - Art. 269A (Acceso abusivo a un sistema informático).",
+        "objetivo_control": "Desplegar barreras lógicas para que el ingreso no autorizado a la red o bases de datos configure el delito informático tipificado.",
+        "evidencia_esperada": [
+            "Políticas de contraseñas (complejidad, caducidad, MFA).",
+            "Logs de Firewall y VPN registrando intentos de acceso fallidos."
+        ],
+        "prueba_tecnica": "Análisis de logs del Active Directory para identificar patrones de fuerza bruta o escalamiento de privilegios.",
+        "riesgo_asociado": "Penetración de atacantes a sistemas críticos de la organización que desencadene robo de información masiva."
+    },
+    {
+        "id": "C3-02",
+        "palabra_clave": "Daño informático",
+        "norma_numeral": "Ley 1273 de 2009 - Art. 269D.",
+        "objetivo_control": "Asegurar la integridad física y lógica de los datos frente a la destrucción, alteración o borrado malintencionado.",
+        "evidencia_esperada": [
+            "Arquitectura de backups en ubicaciones aisladas.",
+            "Controles de prevención de pérdida de datos (DLP)."
+        ],
+        "prueba_tecnica": "Re-ejecución del procedimiento de restauración a partir de copias de seguridad para validar el tiempo de recuperación (RTO).",
+        "riesgo_asociado": "Pérdida irreversible de bases de datos que paralice la operación del negocio."
+    },
+    {
+        "id": "C3-03",
+        "palabra_clave": "Interceptación de datos",
+        "norma_numeral": "Ley 1273 de 2009 - Art. 269C.",
+        "objetivo_control": "Garantizar que la información transmitida viaje de forma segura impidiendo que terceros capturen las señales o emisiones.",
+        "evidencia_esperada": [
+            "Configuración de túneles VPN IPsec para trabajo remoto.",
+            "Uso de protocolos seguros (HTTPS, TLS 1.2+, SSH) en todas las plataformas."
+        ],
+        "prueba_tecnica": "Uso de herramientas de análisis de tráfico (ej. Wireshark) para validar que las credenciales no viajen en texto claro.",
+        "riesgo_asociado": "Fuga de contraseñas de administradores y espionaje industrial corporativo."
+    },
+    {
+        "id": "C3-04",
+        "palabra_clave": "Violación de datos",
+        "norma_numeral": "Ley 1273 de 2009 - Art. 269F (Violación de datos personales).",
+        "objetivo_control": "Evitar la sustracción, comercialización o venta no autorizada de las bases de datos contenidas en la infraestructura.",
+        "evidencia_esperada": [
+            "Restricción técnica (GPO) del uso de memorias USB.",
+            "Políticas de cifrado en repositorios de bases de datos."
+        ],
+        "prueba_tecnica": "Inspección de las políticas de grupo en el Directorio Activo para confirmar el bloqueo de almacenamiento extraíble no autorizado.",
+        "riesgo_asociado": "Sanciones penales a representantes legales y exposición pública de información privada de clientes."
+    },
+    {
+        "id": "C3-05",
+        "palabra_clave": "Suplantación digital",
+        "norma_numeral": "Ley 1273 de 2009 - Art. 269G (Suplantación de sitios web para capturar datos).",
+        "objetivo_control": "Proteger la identidad digital de la empresa para evitar que terceros clonen sus plataformas y engañen a usuarios.",
+        "evidencia_esperada": [
+            "Certificados SSL/TLS válidos emitidos por una AC reconocida.",
+            "Protección de marca y monitoreo de dominios similares registrados (Cybersquatting)."
+        ],
+        "prueba_tecnica": "Verificación de la configuración de registros DNS (SPF, DKIM, DMARC) del dominio corporativo para prevenir suplantación de correos.",
+        "riesgo_asociado": "Estafas a clientes a nombre de la entidad y daño crítico a la confianza y reputación comercial."
+    },
+    {
+        "id": "C3-06",
+        "palabra_clave": "Phishing",
+        "norma_numeral": "Ley 1273 de 2009 - Art. 269G.",
+        "objetivo_control": "Mitigar ataques de ingeniería social orientados al secuestro de credenciales del personal interno.",
+        "evidencia_esperada": [
+            "Filtros Anti-Spam y Anti-Phishing configurados en los servidores de correo.",
+            "Campañas recurrentes de concientización y pruebas de phishing controlado."
+        ],
+        "prueba_tecnica": "Evaluación de las métricas y tasas de apertura obtenidas en el último simulacro de phishing ético ejecutado en la compañía.",
+        "riesgo_asociado": "Compromiso de cuentas de alto privilegio que facilite la entrada de Ransomware a la red."
+    },
+    {
+        "id": "C3-07",
+        "palabra_clave": "Fraude informático",
+        "norma_numeral": "Ley 1273 de 2009 y Código Penal - Art. 249.",
+        "objetivo_control": "Prevenir alteraciones en los sistemas transaccionales que busquen un provecho económico ilícito para un tercero.",
+        "evidencia_esperada": [
+            "Reglas antifraude en el motor de pagos (ej. velocity checks, geolocalización).",
+            "Mapeo de límites transaccionales por perfil."
+        ],
+        "prueba_tecnica": "Auditoría de código en el módulo de pagos para asegurar que los parámetros de validación financiera no son modificables del lado del cliente.",
+        "riesgo_asociado": "Pérdidas económicas directas y multas de las franquicias de tarjetas de crédito."
+    },
+    {
+        "id": "C3-08",
+        "palabra_clave": "Manipulación de datos",
+        "norma_numeral": "Ley 1273 de 2009 - Art. 269D.",
+        "objetivo_control": "Asegurar que las bases de datos transaccionales y contables no puedan ser alteradas burlando el front-end del sistema.",
+        "evidencia_esperada": [
+            "Restricción total de acceso directo (backend) a la base de datos de producción.",
+            "Uso obligatorio de procedimientos almacenados para las inserciones."
+        ],
+        "prueba_tecnica": "Intento de inyección SQL en los formularios de entrada de la aplicación para validar la sanitización de los datos (OWASP).",
+        "riesgo_asociado": "Adulteración de nóminas, manipulación de estados financieros y desfalcos empresariales."
+    },
+    {
+        "id": "C3-09",
+        "palabra_clave": "Obstaculización de sistemas",
+        "norma_numeral": "Ley 1273 de 2009 - Art. 269B.",
+        "objetivo_control": "Implementar medidas contra ataques (DDoS, saturación) que busquen inhabilitar las plataformas tecnológicas.",
+        "evidencia_esperada": [
+            "Servicios de mitigación de denegación de servicio (ej. Cloudflare, AWS Shield).",
+            "Monitoreo de umbrales de tráfico anómalo."
+        ],
+        "prueba_tecnica": "Inspección de las reglas del WAF (Web Application Firewall) frente al bloqueo de IPs que excedan la cuota de peticiones normales.",
+        "riesgo_asociado": "Colapso de la plataforma de ventas o servicio al cliente, incurriendo en lucro cesante."
+    },
+    {
+        "id": "C3-10",
+        "palabra_clave": "Hurto por medios informáticos",
+        "norma_numeral": "Ley 1273 de 2009 - Art. 269I.",
+        "objetivo_control": "Impedir la transferencia no consentida de activos empleando manipulaciones en el sistema de información.",
+        "evidencia_esperada": [
+            "Segregación de funciones obligatoria para aprobación de giros bancarios.",
+            "Validación de doble factor (OTP/Token) en transferencias financieras."
+        ],
+        "prueba_tecnica": "Simulación de una transferencia financiera en el entorno de pruebas para verificar que el sistema exija firmas mancomunadas.",
+        "riesgo_asociado": "Vaciado de cuentas bancarias corporativas mediante la toma de control de un equipo contable."
+    },
+    {
+        "id": "C3-11",
+        "palabra_clave": "Prueba digital",
+        "norma_numeral": "Ley 527 de 1999 - Art. 10 y Código General del Proceso.",
+        "objetivo_control": "Configurar los sistemas para que los correos, logs y transacciones mantengan su valor probatorio ante litigios.",
+        "evidencia_esperada": [
+            "Servidores Syslog con escritura WORM (Write Once Read Many).",
+            "Mecanismos de firma digital o estampado cronológico."
+        ],
+        "prueba_tecnica": "Validación de la preservación de los metadatos y Hashes de un correo electrónico exportado como evidencia.",
+        "riesgo_asociado": "Inadmisión de los registros electrónicos de la empresa como pruebas válidas en un juzgado."
+    },
+    {
+        "id": "C3-12",
+        "palabra_clave": "Cadena de custodia",
+        "norma_numeral": "Ley 906 de 2004 - Art. 254 (Código de Procedimiento Penal).",
+        "objetivo_control": "Garantizar la inalterabilidad y rastreabilidad de los elementos materiales probatorios digitales (computadores, discos) tras un incidente.",
+        "evidencia_esperada": [
+            "Procedimiento de análisis forense digital documentado.",
+            "Uso de bloqueadores de escritura (Write blockers) durante la clonación de discos."
+        ],
+        "prueba_tecnica": "Revisión documental de los formatos de cadena de custodia de incidentes anteriores asegurando documentación de Hash original.",
+        "riesgo_asociado": "Viciamiento de la prueba electrónica que impida la judicialización del delincuente."
+    },
+    {
+        "id": "C4-01",
+        "palabra_clave": "Comercio electrónico",
+        "norma_numeral": "Estatuto del Consumidor (Ley 1480 de 2011) - Art. 50 y Ley 527.",
+        "objetivo_control": "Asegurar que las vitrinas digitales cumplan los requisitos de transparencia, seguridad transaccional y protección al consumidor.",
+        "evidencia_esperada": [
+            "Términos y condiciones visibles antes de la pasarela de pago.",
+            "Mecanismos habilitados para el ejercicio del derecho de retracto y reversión del pago."
+        ],
+        "prueba_tecnica": "Recorrido de validación (Caja negra) simulando una compra para constatar visibilidad normativa, cifrado y políticas de devolución.",
+        "riesgo_asociado": "Cierre de la plataforma web por orden de la SIC y sanciones por desprotección al consumidor."
+    },
+    {
+        "id": "C4-02",
+        "palabra_clave": "Mensaje de datos",
+        "norma_numeral": "Ley 527 de 1999 - Art. 2 (Definiciones).",
+        "objetivo_control": "Asegurar que toda información generada, enviada o archivada electrónicamente conserve su autenticidad y accesibilidad.",
+        "evidencia_esperada": [
+            "Políticas de archivado electrónico para correos y documentos adjuntos.",
+            "Respaldos periódicos de la plataforma de correo corporativo."
+        ],
+        "prueba_tecnica": "Indagación y revisión de las cuotas de almacenamiento de correo (ej. Exchange/O365) y políticas de retención automática.",
+        "riesgo_asociado": "Pérdida de comunicaciones corporativas vinculantes legalmente en acuerdos comerciales."
+    },
+    {
+        "id": "C4-03",
+        "palabra_clave": "Documento electrónico",
+        "norma_numeral": "Ley 527 de 1999 - Art. 6 (Escrito).",
+        "objetivo_control": "Garantizar que cualquier documento nativo digital cumpla el equivalente funcional de un documento físico firmado.",
+        "evidencia_esperada": [
+            "Uso de formatos estándar (PDF/A) para la conservación documental.",
+            "Sistemas de gestión documental electrónica (SGDEA) implementados."
+        ],
+        "prueba_tecnica": "Extracción de un contrato digitalizado desde el SGDEA para comprobar la integridad del formato y los metadatos embebidos.",
+        "riesgo_asociado": "Desconocimiento jurídico de acuerdos contractuales por carecer de requisitos formales de equivalencia electrónica."
+    },
+    {
+        "id": "C4-04",
+        "palabra_clave": "Firma electrónica",
+        "norma_numeral": "Decreto 2364 de 2012.",
+        "objetivo_control": "Validar que los mecanismos de firma (claves, OTP o biometría) sean confiables para vincular al firmante con el documento.",
+        "evidencia_esperada": [
+            "Acuerdos de adopción de firma electrónica aceptados por el cliente.",
+            "Trazabilidad de envío del código de validación (SMS/Email)."
+        ],
+        "prueba_tecnica": "Inspección de la arquitectura de la solución (ej. DocuSign/AdobeSign) para validar cómo la IP y el OTP se asocian al documento.",
+        "riesgo_asociado": "Invalidez probatoria en cobros de cartera por falta de robustez técnica al demostrar la identidad del firmante."
+    },
+    {
+        "id": "C4-05",
+        "palabra_clave": "Firma digital",
+        "norma_numeral": "Ley 527 de 1999 - Art. 28 (Atributos).",
+        "objetivo_control": "Asegurar el no repudio garantizando que la firma emplea mecanismos criptográficos avalados por una certificadora.",
+        "evidencia_esperada": [
+            "Certificados digitales emitidos por Entidades Certificadoras acreditadas (ONAC).",
+            "Gestión segura del ciclo de vida de los certificados (HSM)."
+        ],
+        "prueba_tecnica": "Validación de la firma en un archivo emitido utilizando herramientas criptográficas para comprobar vigencia de clave y hash.",
+        "riesgo_asociado": "Imposibilidad de emitir facturas electrónicas o firmar contratos estatales."
+    },
+    {
+        "id": "C4-06",
+        "palabra_clave": "Certificados digitales",
+        "norma_numeral": "Ley 527 de 1999 - Art. 35 y ss.",
+        "objetivo_control": "Asegurar la vigencia y confidencialidad de la clave privada institucional utilizada para firmar digitalmente.",
+        "evidencia_esperada": [
+            "Inventario y matriz de vencimiento de certificados SSL y de firma.",
+            "Restricción de acceso a los tokens criptográficos físicos o servidores."
+        ],
+        "prueba_tecnica": "Revisión de la fecha de caducidad y la entidad emisora (CA) de los certificados instalados en los servidores de comercio electrónico.",
+        "riesgo_asociado": "Bloqueo de las plataformas web por certificados expirados o exposición de la llave privada de la empresa."
+    },
+    {
+        "id": "C4-07",
+        "palabra_clave": "Contratación electrónica",
+        "norma_numeral": "Ley 527 de 1999 - Art. 14 (Formación y validez).",
+        "objetivo_control": "Garantizar que la manifestación de voluntad mediante clics, confirmaciones o correos genere acuerdos vinculantes seguros.",
+        "evidencia_esperada": [
+            "Logs de la plataforma que capturen la IP, fecha, hora y usuario (Click-wrap).",
+            "Cifrado de la base de datos de aceptación de términos."
+        ],
+        "prueba_tecnica": "Auditoría en base de datos para asegurar que los contratos B2B/B2C aceptados quedan bloqueados contra ediciones posteriores.",
+        "riesgo_asociado": "Pérdida de demandas civiles por incapacidad de probar la existencia del contrato digital."
+    },
+    {
+        "id": "C4-08",
+        "palabra_clave": "Facturación electrónica",
+        "norma_numeral": "Estatuto Tributario - Art. 616-1 y Resolución DIAN vigentes.",
+        "objetivo_control": "Asegurar que la generación, validación y transmisión del XML a la DIAN cumpla los requisitos de integridad técnica y fiscal.",
+        "evidencia_esperada": [
+            "Archivos XML generados con CUFE/CUDE válidos.",
+            "Logs de la recepción del ApplicationResponse (acuse) de la DIAN."
+        ],
+        "prueba_tecnica": "Extracción de un XML generado por el ERP para validar estructura de campos y firmas frente al Anexo Técnico oficial de la DIAN.",
+        "riesgo_asociado": "Multas de la DIAN por extemporaneidad y rechazo de facturas afectando el cobro a clientes."
+    },
+    {
+        "id": "C4-09",
+        "palabra_clave": "Conservación documental",
+        "norma_numeral": "Ley 527 de 1999 - Art. 12.",
+        "objetivo_control": "Preservar los mensajes de datos en su formato original garantizando que la información se mantenga accesible para consulta posterior.",
+        "evidencia_esperada": [
+            "Implementación de bóvedas digitales para custodia documental (WORM).",
+            "Políticas de migración de medios para evitar la obsolescencia tecnológica."
+        ],
+        "prueba_tecnica": "Intento de sobreescritura de un expediente contable archivado del año anterior para verificar protección del sistema.",
+        "riesgo_asociado": "Imposibilidad de aportar la contabilidad histórica de la empresa ante revisiones fiscales."
+    },
+    {
+        "id": "C4-10",
+        "palabra_clave": "Valor probatorio",
+        "norma_numeral": "Ley 527 de 1999 - Art. 10.",
+        "objetivo_control": "Diseñar y auditar las aplicaciones para que la confiabilidad y método de conservación del dato cumpla estándares probatorios jurídicos.",
+        "evidencia_esperada": [
+            "Documentación de arquitectura técnica certificando la seguridad del ciclo de vida del dato.",
+            "Certificación ISO 27001 (opcional como soporte de confiabilidad técnica)."
+        ],
+        "prueba_tecnica": "Validación de los algoritmos de Hash empleados por el sistema para asegurar que no se utilizan estándares obsoletos (ej. MD5).",
+        "riesgo_asociado": "Invalidez de las bases de datos propias al ser tachadas de falseables o no confiables en estrados judiciales."
+    },
+    {
+        "id": "C4-11",
+        "palabra_clave": "Expediente electrónico",
+        "norma_numeral": "Ley 1437 de 2011 (CPACA) - Art. 62.",
+        "objetivo_control": "Asegurar que la foliación electrónica, los índices y la metainformación agrupen de forma íntegra los documentos de un caso.",
+        "evidencia_esperada": [
+            "Índice electrónico sellado y firmado criptográficamente.",
+            "Integración fluida de firmas, acuses de recibo y notificaciones electrónicas."
+        ],
+        "prueba_tecnica": "Cruce del índice electrónico del expediente contra los archivos reales en almacenamiento para detectar faltantes o alteraciones.",
+        "riesgo_asociado": "Nulidad de procesos administrativos o sancionatorios debido a fallas en la cadena y conformación del expediente."
+    },
+    {
+        "id": "C5-01",
+        "palabra_clave": "Derechos de autor",
+        "norma_numeral": "Ley 23 de 1982 y Ley 44 de 1993 (Propiedad Intelectual).",
+        "objetivo_control": "Asegurar que el software y desarrollos empleados respeten la titularidad moral y patrimonial de sus creadores originales.",
+        "evidencia_esperada": [
+            "Inventario centralizado de software instalado vs. comprado.",
+            "Contratos con cláusulas de cesión de derechos patrimoniales para desarrollos a medida."
+        ],
+        "prueba_tecnica": "Ejecución de un script automatizado para extraer la lista de programas de una muestra de PCs y cruzarla con el listado de compras autorizado.",
+        "riesgo_asociado": "Demandas millonarias por infracción a derechos conexos y daños graves a la imagen institucional."
+    },
+    {
+        "id": "C5-02",
+        "palabra_clave": "Licenciamiento",
+        "norma_numeral": "Ley 603 de 2000 (Reporte en el informe de gestión).",
+        "objetivo_control": "Verificar que el uso de programas de ordenador esté amparado por licencias vigentes, legales y suficientes según los usuarios.",
+        "evidencia_esperada": [
+            "Certificados de licenciamiento (OEM, Volumen o SaaS).",
+            "Declaración obligatoria de cumplimiento sobre derechos de autor en el informe anual."
+        ],
+        "prueba_tecnica": "Inspección documental conciliando facturas, el portal de licencias (ej. Microsoft 365 Admin) y la cantidad de equipos en la red.",
+        "riesgo_asociado": "Auditorías sorpresa de la DIAN o fabricantes de software resultando en penalidades por sub-licenciamiento."
+    },
+    {
+        "id": "C5-03",
+        "palabra_clave": "Código fuente",
+        "norma_numeral": "Decisión 351 de la CAN (Art. 4) / Ley 23 de 1982.",
+        "objetivo_control": "Proteger el código fuente, asimilado legalmente a obra literaria, garantizando los derechos patrimoniales de la entidad sobre este.",
+        "evidencia_esperada": [
+            "Registro formal del software in-house ante la DNDA (Dirección Nacional de Derecho de Autor).",
+            "Controles lógicos de acceso estricto al repositorio Git."
+        ],
+        "prueba_tecnica": "Revisión de permisos de usuarios y ramas protegidas (Branch protection) en el repositorio para evitar fuga o borrado de código corporativo.",
+        "riesgo_asociado": "Fuga de la base tecnológica del negocio y pérdida de la titularidad de los aplicativos críticos."
+    },
+    {
+        "id": "C5-04",
+        "palabra_clave": "Código objeto",
+        "norma_numeral": "Decisión 351 de la CAN / Ley 23 de 1982.",
+        "objetivo_control": "Proteger los compilados e instalables de la aplicación para prevenir técnicas de descompilación e ingeniería inversa ilícitas.",
+        "evidencia_esperada": [
+            "Aplicación de ofuscación de código antes de la compilación.",
+            "Términos de uso (EULA) que prohíban explícitamente la ingeniería inversa."
+        ],
+        "prueba_tecnica": "Ejecución de herramientas de análisis estático (SAST) para verificar que el código objeto liberado a producción esté correctamente ofuscado.",
+        "riesgo_asociado": "Clonación y modificación no autorizada de aplicaciones desarrolladas o comercializadas por la entidad."
+    },
+    {
+        "id": "C5-05",
+        "palabra_clave": "Software propietario",
+        "norma_numeral": "Ley 23 de 1982 (Derechos Patrimoniales).",
+        "objetivo_control": "Asegurar que los acuerdos de licenciamiento cerrado se respeten, impidiendo alteraciones, reventas o sub-licenciamiento no pactado.",
+        "evidencia_esperada": [
+            "Contratos EULA (End User License Agreement) archivados.",
+            "Políticas TI que prohíban la modificación de aplicativos de terceros."
+        ],
+        "prueba_tecnica": "Revisión de las máquinas virtuales y servidores físicos para confirmar que no se clonan instancias eludiendo el conteo de licencias del fabricante.",
+        "riesgo_asociado": "Cancelación unilateral de soportes técnicos y demandas internacionales por vulneración de EULAs."
+    },
+    {
+        "id": "C5-06",
+        "palabra_clave": "Software libre",
+        "norma_numeral": "Ley 23 de 1982 / Licencias de uso.",
+        "objetivo_control": "Vigilar el uso de software libre en la infraestructura para prevenir la contaminación de licencias restrictivas (ej. GPL) sobre código propio.",
+        "evidencia_esperada": [
+            "Inventario y matriz de dependencias Open Source autorizadas.",
+            "Análisis jurídico de compatibilidad de licencias utilizadas en desarrollo."
+        ],
+        "prueba_tecnica": "Uso de herramientas de Software Composition Analysis (SCA) en el pipeline de desarrollo para detectar componentes libres con obligaciones no deseadas.",
+        "riesgo_asociado": "Obligación legal de liberar el código fuente propietario corporativo por infección viral de una licencia GPL."
+    },
+    {
+        "id": "C5-07",
+        "palabra_clave": "Open Source",
+        "norma_numeral": "Leyes de Propiedad Intelectual aplicadas a contratos Atípicos.",
+        "objetivo_control": "Mitigar riesgos de seguridad y soporte asociados a la inclusión de bibliotecas de código abierto en sistemas corporativos.",
+        "evidencia_esperada": [
+            "Políticas de actualización periódica de librerías Open Source (Parcheo).",
+            "Aprobación técnica y de ciberseguridad para incorporar nuevas bibliotecas."
+        ],
+        "prueba_tecnica": "Escaneo del repositorio (ej. NPM audit) para identificar librerías de código abierto abandonadas o con vulnerabilidades críticas (CVEs).",
+        "riesgo_asociado": "Compromiso del sistema a través de fallos documentados en componentes de terceros no parchados (ej. Log4j)."
+    },
+    {
+        "id": "C5-08",
+        "palabra_clave": "Piratería de software",
+        "norma_numeral": "Código Penal Colombiano - Art. 271 (Defraudación a los derechos patrimoniales).",
+        "objetivo_control": "Impedir la instalación de aplicativos alterados, emuladores de licencias o software pirata en la red corporativa.",
+        "evidencia_esperada": [
+            "Bloqueo de privilegios de administrador local (GPO) a usuarios finales.",
+            "Alertas de software de endpoint sobre ejecutables riesgosos (Cracks/Keygens)."
+        ],
+        "prueba_tecnica": "Inspección de las políticas de dominio para asegurar que las estaciones de trabajo no permiten la instalación de binarios por usuarios estándar.",
+        "riesgo_asociado": "Allanamiento y secuestro de equipos por parte de la Fiscalía y entrada directa de troyanos a la red interna."
+    },
+    {
+        "id": "C5-09",
+        "palabra_clave": "Uso autorizado",
+        "norma_numeral": "Ley 603 de 2000 (Cumplimiento a la propiedad intelectual).",
+        "objetivo_control": "Asegurar que los aplicativos provistos por la empresa sean usados exclusivamente para actividades laborales, previniendo abusos.",
+        "evidencia_esperada": [
+            "Acuerdos de uso aceptable de activos tecnológicos firmados por empleados.",
+            "Filtros web y bloqueo de aplicaciones no aprobadas (AppLocker)."
+        ],
+        "prueba_tecnica": "Revisión de las políticas de AppLocker o equivalente en el Directorio Activo para confirmar listas blancas de software permitido.",
+        "riesgo_asociado": "Uso de recursos de la empresa para minería de criptomonedas o delitos informáticos personales."
+    },
+    {
+        "id": "C5-10",
+        "palabra_clave": "Distribución de software",
+        "norma_numeral": "Ley 23 de 1982 - Art. 12 (Derecho exclusivo de distribución).",
+        "objetivo_control": "Prevenir que empleados envíen o extraigan instalables y licencias comerciales de la organización hacia el exterior.",
+        "evidencia_esperada": [
+            "Bloqueo de puertos USB y servicios de almacenamiento en la nube no oficiales.",
+            "Políticas de prevención de pérdida de datos (DLP)."
+        ],
+        "prueba_tecnica": "Análisis de alertas de la herramienta DLP relacionadas con la exportación no autorizada de archivos binarios (.exe, .iso, .msi) por correo.",
+        "riesgo_asociado": "Complicidad en la infracción de derechos de autor y pérdida de acuerdos exclusivos con fabricantes."
+    },
+    {
+        "id": "C5-11",
+        "palabra_clave": "Obras derivadas",
+        "norma_numeral": "Ley 23 de 1982 - Art. 4.",
+        "objetivo_control": "Garantizar que si la entidad modifica o amplía un software de terceros, cuente con la autorización legal previa del titular patrimonial.",
+        "evidencia_esperada": [
+            "Contratos de adquisición de código fuente con permisos explícitos de modificación.",
+            "Documentación de arquitectura que separe el núcleo original de los módulos propios (APIs)."
+        ],
+        "prueba_tecnica": "Inspección de contratos de fábrica de software para verificar el permiso legal de construir módulos sobre la base del proveedor.",
+        "riesgo_asociado": "Reclamaciones legales y destrucción ordenada de los módulos tecnológicos construidos sin permiso."
+    },
+    {
+        "id": "C5-12",
+        "palabra_clave": "Registro de software",
+        "norma_numeral": "Decreto 460 de 1995 (Registro Nacional de Derechos de Autor).",
+        "objetivo_control": "Formalizar la titularidad del Estado o de la empresa sobre el código desarrollado para garantizar protección oponible a terceros.",
+        "evidencia_esperada": [
+            "Certificados expedidos por la DNDA.",
+            "Documentación técnica, manuales y depósitos de código requeridos por la autoridad."
+        ],
+        "prueba_tecnica": "Cruce del inventario de aplicativos *in-house* activos contra la carpeta legal de registros para identificar desarrollos huérfanos de protección.",
+        "riesgo_asociado": "Dificultad jurídica severa para demandar en caso de que empleados o contratistas roben y vendan la aplicación desarrollada."
+    },
+    {
+        "id": "C5-13",
+        "palabra_clave": "Acuerdos de confidencialidad (NDA)",
+        "norma_numeral": "Decisión 486 de la CAN - Art. 260 (Secretos Empresariales).",
+        "objetivo_control": "Vincular legalmente a empleados, consultores y proveedores para proteger algoritmos, modelos de datos e infraestructura técnica.",
+        "evidencia_esperada": [
+            "Documentos NDA firmados antes de otorgar perfiles administrativos.",
+            "Cláusulas penales específicas dentro de los contratos de terceros."
+        ],
+        "prueba_tecnica": "Selección de una muestra de auditores o consultores TI externos activos en el sistema para validar la existencia y vigencia del NDA en Recursos Humanos.",
+        "riesgo_asociado": "Fuga de diseños de arquitectura TI o ventaja competitiva sin posibilidad de exigir reparación económica."
+    },
+    {
+        "id": "C6-01",
+        "palabra_clave": "Gobierno TI",
+        "norma_numeral": "Ley 87 de 1993 (Control Interno).",
+        "objetivo_control": "Asegurar que la dirección estratégica de TI esté alineada con los objetivos del negocio y cumpla los mandatos legales y regulatorios.",
+        "evidencia_esperada": [
+            "Comité de TI formalizado con actas de reunión periódicas.",
+            "Plan Estratégico de TI (PETI) aprobado por la gerencia."
+        ],
+        "prueba_tecnica": "Revisión documental de las actas del comité directivo para verificar la rendición de cuentas (Accountability) sobre las inversiones de TI.",
+        "riesgo_asociado": "Desalineación tecnológica, despilfarro de recursos financieros y pérdida de control sobre la infraestructura crítica."
+    },
+    {
+        "id": "C6-02",
+        "palabra_clave": "COBIT",
+        "norma_numeral": "Ley 87 de 1993 - Art. 2 (Objetivos del control interno).",
+        "objetivo_control": "Aplicar marcos de referencia globales para materializar el mandato legal de proteger los recursos y garantizar la fiabilidad de la información.",
+        "evidencia_esperada": [
+            "Mapeo de procesos de TI documentados bajo prácticas de control.",
+            "Indicadores de gestión y desempeño de los sistemas."
+        ],
+        "prueba_tecnica": "Indagación a los líderes de TI para comprobar si las auditorías internas de sistemas aplican métricas estandarizadas para medir la madurez.",
+        "riesgo_asociado": "Carencia de métricas objetivas de control, derivando en hallazgos recurrentes por parte de la revisoría fiscal."
+    },
+    {
+        "id": "C6-03",
+        "palabra_clave": "ITIL",
+        "norma_numeral": "Estatuto del Consumidor (Ley 1480) y Ley 527.",
+        "objetivo_control": "Estandarizar la entrega y soporte de servicios de TI para garantizar la disponibilidad y calidad exigida legalmente por los usuarios.",
+        "evidencia_esperada": [
+            "Catálogo de servicios de TI actualizado.",
+            "Implementación de una Mesa de Ayuda (Help Desk) centralizada."
+        ],
+        "prueba_tecnica": "Revisión del software de Mesa de Ayuda para validar que todo requerimiento informático ingrese y se gestione mediante tickets rastreables.",
+        "riesgo_asociado": "Incumplimiento de niveles de servicio, paradas operativas prolongadas e insatisfacción de clientes."
+    },
+    {
+        "id": "C6-04",
+        "palabra_clave": "Gestión de servicios TI",
+        "norma_numeral": "Ley 1581 (Disponibilidad) / Ley 527 (Comercio electrónico).",
+        "objetivo_control": "Garantizar que las plataformas tecnológicas entreguen el valor operativo necesario para el cumplimiento del objeto social de la empresa.",
+        "evidencia_esperada": [
+            "Reportes de disponibilidad (Uptime) de los servidores core.",
+            "Manuales operativos de los servicios críticos."
+        ],
+        "prueba_tecnica": "Análisis de las herramientas de monitoreo de red para confirmar que los SLA internos de la compañía se están cumpliendo.",
+        "riesgo_asociado": "Caída de vitrinas digitales, pérdida de ingresos y afectación directa al margen de rentabilidad."
+    },
+    {
+        "id": "C6-05",
+        "palabra_clave": "Gestión de activos TI",
+        "norma_numeral": "NIC 16 y NIC 38 (NIIF).",
+        "objetivo_control": "Mantener un control estricto sobre el ciclo de vida, ubicación y valor en libros del hardware y software de la organización.",
+        "evidencia_esperada": [
+            "Inventario automatizado de hardware y software (ej. Lansweeper).",
+            "Conciliación periódica entre el inventario de TI y el módulo contable de activos."
+        ],
+        "prueba_tecnica": "Cruce aleatorio de activos físicos (computadores) y lógicos (licencias) contra el libro mayor contable para detectar activos no registrados.",
+        "riesgo_asociado": "Pérdida o robo de hardware, y sobrestimación de activos financieros por equipos dados de baja sin reporte contable."
+    },
+    {
+        "id": "C6-06",
+        "palabra_clave": "Gestión de cambios",
+        "norma_numeral": "Ley 87 de 1993 / NIIF (Control sobre mejoras).",
+        "objetivo_control": "Asegurar que toda modificación a los sistemas productivos sea probada y autorizada para no corromper la integridad de los datos.",
+        "evidencia_esperada": [
+            "Comité de Cambios (CAB) instaurado.",
+            "Actas de aprobación y pruebas (UAT) antes del paso a producción."
+        ],
+        "prueba_tecnica": "Auditoría de un pase a producción reciente, verificando la firma del dueño del proceso y el rollback planificado.",
+        "riesgo_asociado": "Caída del sistema central por actualizaciones defectuosas o inserción de código malicioso encubierto."
+    },
+    {
+        "id": "C6-07",
+        "palabra_clave": "Gestión de incidentes",
+        "norma_numeral": "Ley 1581 de 2012 - Art. 17 (Obligación de reporte).",
+        "objetivo_control": "Restaurar la operación normal de los servicios TI lo más rápido posible y notificar cualquier afectación a bases de datos legales.",
+        "evidencia_esperada": [
+            "Matriz de categorización y priorización de incidentes.",
+            "Tiempos de respuesta (SLA) documentados en los tickets."
+        ],
+        "prueba_tecnica": "Análisis estadístico de la plataforma de tickets para identificar cuellos de botella en la resolución de incidentes críticos.",
+        "riesgo_asociado": "Escalamiento de un error menor hasta convertirse en un desastre operativo por falta de atención oportuna."
+    },
+    {
+        "id": "C6-08",
+        "palabra_clave": "Gestión de proveedores",
+        "norma_numeral": "Ley 1581 de 2012 - Art. 18 (Encargado del tratamiento).",
+        "objetivo_control": "Vincular legal y técnicamente a terceros para que cumplan las mismas políticas de seguridad y disponibilidad de la entidad.",
+        "evidencia_esperada": [
+            "Contratos de confidencialidad y transmisión de datos firmados.",
+            "Evaluaciones anuales de desempeño tecnológico a proveedores."
+        ],
+        "prueba_tecnica": "Revisión documental de los contratos de soporte externo buscando cláusulas de penalidad por incumplimiento de ANS.",
+        "riesgo_asociado": "Fugas de información originadas en la infraestructura del contratista con responsabilidad solidaria para la empresa."
+    },
+    {
+        "id": "C6-09",
+        "palabra_clave": "Outsourcing TI",
+        "norma_numeral": "Código Sustantivo del Trabajo y Ley 1581.",
+        "objetivo_control": "Asegurar que la tercerización de infraestructura o desarrollo no implique pérdida de gobierno sobre los datos y activos de información.",
+        "evidencia_esperada": [
+            "Cláusulas de devolución obligatoria de datos al terminar el contrato.",
+            "Restricción de accesos lógicos limitados estrictamente a la función tercerizada."
+        ],
+        "prueba_tecnica": "Validación en el firewall y VPN de que las IP de las empresas de outsourcing solo alcanzan los servidores que realmente administran.",
+        "riesgo_asociado": "Secuestro de bases de datos por parte del proveedor tecnológico en medio de disputas comerciales."
+    },
+    {
+        "id": "C6-10",
+        "palabra_clave": "Servicios en la nube",
+        "norma_numeral": "Circular Externa 005 de Superfinanciera (Buenas Prácticas Cloud) y Ley 1581.",
+        "objetivo_control": "Garantizar la jurisdicción legal y la seguridad perimetral de la información almacenada en entornos IaaS, PaaS o SaaS.",
+        "evidencia_esperada": [
+            "Configuración de Multi-Factor Authentication (MFA) en consolas de administración Cloud.",
+            "Certificaciones de seguridad del proveedor (ej. SOC 2, ISO 27001)."
+        ],
+        "prueba_tecnica": "Inspección de las políticas de acceso en la consola del proveedor Cloud (ej. AWS IAM) para asegurar el principio de menor privilegio.",
+        "riesgo_asociado": "Exposición pública de buckets de almacenamiento debido a configuraciones de nube deficientes."
+    },
+    {
+        "id": "C6-11",
+        "palabra_clave": "SLA",
+        "norma_numeral": "Estatuto del Consumidor / Ley 527.",
+        "objetivo_control": "Medir y exigir el cumplimiento de los Acuerdos de Nivel de Servicio pactados para la disponibilidad de plataformas comerciales.",
+        "evidencia_esperada": [
+            "Tableros de control (Dashboards) de métricas de red y servidores.",
+            "Reportes mensuales de disponibilidad (Uptime) vs pactado."
+        ],
+        "prueba_tecnica": "Cruce de los reportes de caídas del sistema de monitoreo contra los informes entregados por el proveedor para calcular multas.",
+        "riesgo_asociado": "Pagos injustificados a proveedores tecnológicos que entregan un rendimiento inferior al contratado."
+    },
+    {
+        "id": "C6-12",
+        "palabra_clave": "KPIs tecnológicos",
+        "norma_numeral": "Ley 87 de 1993 (Evaluación de gestión y resultados).",
+        "objetivo_control": "Establecer métricas objetivas que permitan a la gerencia auditar el rendimiento, capacidad y eficacia del departamento de sistemas.",
+        "evidencia_esperada": [
+            "Definición documentada de los Indicadores Clave de Desempeño de TI.",
+            "Informes de gestión de TI presentados a junta directiva."
+        ],
+        "prueba_tecnica": "Verificación de la fuente de datos de un KPI (ej. '% de incidentes resueltos a tiempo') para comprobar que la métrica no es alterable manualmente.",
+        "riesgo_asociado": "Toma de decisiones gerenciales basadas en la percepción y no en el rendimiento real de la infraestructura."
+    },
+    {
+        "id": "C6-13",
+        "palabra_clave": "Gestión documental",
+        "norma_numeral": "Ley 594 de 2000 (Archivos) y Ley 527 de 1999.",
+        "objetivo_control": "Garantizar la correcta indexación, conservación e inalterabilidad de los expedientes electrónicos corporativos y estatales.",
+        "evidencia_esperada": [
+            "Uso de un Sistema de Gestión de Documentos Electrónicos de Archivo (SGDEA).",
+            "Aplicación de Tablas de Retención Documental (TRD) en los repositorios."
+        ],
+        "prueba_tecnica": "Búsqueda de un documento histórico en el SGDEA para verificar integridad, control de versiones y disponibilidad de los metadatos.",
+        "riesgo_asociado": "Sanciones del Archivo General de la Nación y pérdida de material probatorio ante procesos judiciales."
+    },
+    {
+        "id": "C7-01",
+        "palabra_clave": "Activos intangibles",
+        "norma_numeral": "NIC 38 - Párrafo 21 (Reconocimiento).",
+        "objetivo_control": "Asegurar que el software adquirido o desarrollado cumpla las condiciones de identificabilidad y control para capitalizarse.",
+        "evidencia_esperada": [
+            "Políticas contables que definan el umbral monetario para capitalizar TI.",
+            "Contratos de adquisición de derechos patrimoniales o licencias perpetuas."
+        ],
+        "prueba_tecnica": "Inspección del módulo de activos fijos del ERP para cruzar las altas de software contra las facturas de proveedores tecnológicos.",
+        "riesgo_asociado": "Distorción contable al registrar compras mayores de tecnología como gasto, subvaluando el patrimonio de la empresa."
+    },
+    {
+        "id": "C7-02",
+        "palabra_clave": "Software como activo",
+        "norma_numeral": "NIC 38 - Activos Intangibles.",
+        "objetivo_control": "Separar el software que es parte integral del hardware (NIC 16) del software independiente (NIC 38) para su correcto tratamiento.",
+        "evidencia_esperada": [
+            "Inventario clasificado separando el Sistema Operativo (activo físico) de los ERP/CRM (activos intangibles).",
+            "Notas de revelación contable diferenciadas."
+        ],
+        "prueba_tecnica": "Revisión de las facturas de compra de servidores para validar si el sistema operativo fue activado conjuntamente o por separado del hardware.",
+        "riesgo_asociado": "Errores materiales en la presentación de estados financieros, aplicando métodos de depreciación equivocados."
+    },
+    {
+        "id": "C7-03",
+        "palabra_clave": "Capitalización de software",
+        "norma_numeral": "NIC 38 - Párrafos 57 y 66.",
+        "objetivo_control": "Garantizar que solo se registren como activos de TI aquellos proyectos con viabilidad técnica demostrada y presupuesto asignado.",
+        "evidencia_esperada": [
+            "Cronograma y presupuesto aprobado del proyecto de desarrollo.",
+            "Trazabilidad de horas de desarrolladores (Timesheets) aplicadas al proyecto."
+        ],
+        "prueba_tecnica": "Auditoría financiera sobre la cuenta de trabajos en curso (WIP) de TI para excluir gastos administrativos y operativos no capitalizables.",
+        "riesgo_asociado": "Inflar el balance general contabilizando desarrollos fracasados o abandonados como activos rentables."
+    },
+    {
+        "id": "C7-04",
+        "palabra_clave": "Costos de desarrollo",
+        "norma_numeral": "NIC 38 - Párrafo 66 (Medición del costo).",
+        "objetivo_control": "Medir de forma fiable los costos directamente atribuibles a la creación y preparación de un software in-house.",
+        "evidencia_esperada": [
+            "Nómina y cargas prestacionales de los ingenieros dedicados exclusivamente al proyecto.",
+            "Costos de licenciamiento de herramientas usadas para compilar el software."
+        ],
+        "prueba_tecnica": "Re-ejecución del prorrateo de nómina del equipo de desarrollo, confirmando que las horas de soporte técnico general se hayan llevado al gasto.",
+        "riesgo_asociado": "Fraude financiero por manipulación de costos internos para aparentar mayores utilidades en el ejercicio."
+    },
+    {
+        "id": "C7-05",
+        "palabra_clave": "Investigación vs desarrollo",
+        "norma_numeral": "NIC 38 - Párrafos 54 y 57.",
+        "objetivo_control": "Asegurar que los gastos incurridos en la búsqueda de alternativas tecnológicas (Investigación) no se capitalicen, sino que vayan directo al gasto.",
+        "evidencia_esperada": [
+            "Informes de factibilidad, pruebas de concepto (PoC) y análisis de mercado.",
+            "Acta formal de inicio de la fase de desarrollo avalada por gerencia."
+        ],
+        "prueba_tecnica": "Inspección de las facturas de consultoría previas a la decisión de compra, validando que contabilidad las haya cruzado al estado de resultados.",
+        "riesgo_asociado": "Incumplimiento grave de NIIF por capitalización prematura, generando hallazgos críticos de la revisoría fiscal."
+    },
+    {
+        "id": "C7-06",
+        "palabra_clave": "Amortización de software",
+        "norma_numeral": "NIC 38 - Párrafos 88 al 90.",
+        "objetivo_control": "Distribuir el costo del sistema de información de manera sistemática a lo largo de su vida útil estimada.",
+        "evidencia_esperada": [
+            "Políticas de vidas útiles para TI (ej. 3, 5 o 10 años).",
+            "Tabla de amortización ejecutada mensualmente en el módulo de activos."
+        ],
+        "prueba_tecnica": "Cálculo independiente (re-performance) de la cuota de amortización de la plataforma principal para contrastar contra el registro del ERP.",
+        "riesgo_asociado": "Mantenimiento de valores irreales en libros, afectando la métrica de utilidad neta de la organización."
+    },
+    {
+        "id": "C7-07",
+        "palabra_clave": "Vida útil",
+        "norma_numeral": "NIC 38 - Párrafo 90 (Cambios técnicos).",
+        "objetivo_control": "Revisar anualmente si la obsolescencia técnica o comercial acorta el periodo de uso proyectado para el software corporativo.",
+        "evidencia_esperada": [
+            "Estudios técnicos anuales de vigencia tecnológica de los aplicativos.",
+            "Documentación de ajustes contables por cambios en la estimación."
+        ],
+        "prueba_tecnica": "Indagación a la dirección de TI sobre lenguajes o bases de datos obsoletas (ej. Visual FoxPro) que aún figuren con vida útil vigente contablemente.",
+        "riesgo_asociado": "Contabilizar un activo tecnológico que ya no es compatible ni utilizable en los procesos modernos de la empresa."
+    },
+    {
+        "id": "C7-08",
+        "palabra_clave": "Deterioro de activos",
+        "norma_numeral": "NIC 36 - Deterioro del valor de los activos.",
+        "objetivo_control": "Identificar si un desarrollo tecnológico ha perdido su valor económico porque los beneficios futuros serán menores a su valor en libros.",
+        "evidencia_esperada": [
+            "Test de deterioro (Impairment test) ejecutado al cierre fiscal.",
+            "Análisis de abandono de proyectos informáticos a la mitad de construcción."
+        ],
+        "prueba_tecnica": "Inspección de módulos del ERP adquiridos pero nunca implementados, ordenando su castigo contable inmediato por deterioro tecnológico.",
+        "riesgo_asociado": "Sobrestimación fraudulenta de la solidez financiera de la empresa al ocultar proyectos de TI fracasados."
+    },
+    {
+        "id": "C7-09",
+        "palabra_clave": "Licencias de software",
+        "norma_numeral": "NIC 38 / Marco Conceptual.",
+        "objetivo_control": "Clasificar correctamente las licencias de uso temporal (como gasto o prepagado) frente a las compras perpetuas (como intangibles).",
+        "evidencia_esperada": [
+            "Matrices de licencias SaaS (ej. Office 365, Zoom) registradas como gasto.",
+            "Facturas de licencias perpetuas (ej. Oracle core) registradas como activo."
+        ],
+        "prueba_tecnica": "Auditoría de los contratos EULA para determinar la naturaleza del derecho adquirido y validar su tratamiento contable con la gerencia financiera.",
+        "riesgo_asociado": "Alteración del Ebitda al confundir un servicio de nube recurrente con una inversión de capital (CAPEX vs OPEX)."
+    },
+    {
+        "id": "C7-10",
+        "palabra_clave": "Arrendamiento de hardware",
+        "norma_numeral": "NIIF 16 - Párrafos 9 al 12.",
+        "objetivo_control": "Reconocer en el balance los contratos de alquiler de infraestructura (servidores, portátiles) como un pasivo y un activo por derecho de uso.",
+        "evidencia_esperada": [
+            "Contratos de Renting tecnológico a plazos mayores a 12 meses.",
+            "Tabla de cálculo del valor presente de los pagos futuros (Tasa de descuento)."
+        ],
+        "prueba_tecnica": "Cruce de las actas de entrega de computadores por Renting contra el módulo de activos por derecho de uso (ROU) en la contabilidad.",
+        "riesgo_asociado": "Nivel de endeudamiento oculto (pasivos fuera de balance) que distorsione la realidad financiera de la compañía."
+    },
+    {
+        "id": "C7-11",
+        "palabra_clave": "Arrendamiento tecnológico",
+        "norma_numeral": "NIIF 16 - Arrendamientos.",
+        "objetivo_control": "Evaluar si los contratos de externalización de centros de datos (Datacenters) otorgan el derecho exclusivo a controlar un activo físico identificable.",
+        "evidencia_esperada": [
+            "Análisis jurídico-financiero de los contratos de Colocation o Hosting dedicado.",
+            "Políticas de separación de cargos por servicios vs cargos por uso del equipo."
+        ],
+        "prueba_tecnica": "Inspección de las facturas de Datacenter para aislar el cobro de electricidad y soporte, calculando el NIIF 16 únicamente sobre los racks dedicados.",
+        "riesgo_asociado": "Incumplimiento regulatorio ante la Superintendencia de Sociedades por aplicación errónea del estándar NIIF 16."
+    },
+    {
+        "id": "C7-12",
+        "palabra_clave": "Infraestructura TI",
+        "norma_numeral": "NIC 16 - Propiedad, Planta y Equipo.",
+        "objetivo_control": "Garantizar que el hardware físico (servidores, redes, terminales) se deprecie correctamente y esté amparado contra daños mecánicos.",
+        "evidencia_esperada": [
+            "Plaquetas o códigos de barras físicos en todos los equipos (Etiquetado).",
+            "Pólizas de seguro Todo Riesgo cubriendo el centro de datos local."
+        ],
+        "prueba_tecnica": "Inspección física (Walkthrough) en el Datacenter, escaneando aleatoriamente códigos de barras para verificar su existencia en el libro mayor.",
+        "riesgo_asociado": "Pérdida material no amparada, robos continuados tipo 'hormiga' y desajustes en el balance de propiedad de la empresa."
+    },
+    {
+        "id": "C7-13",
+        "palabra_clave": "Reconocimiento contable",
+        "norma_numeral": "Marco Conceptual de las NIIF.",
+        "objetivo_control": "Asegurar que los eventos tecnológicos de impacto financiero (compras, multas por piratería) se registren en el periodo en que ocurren.",
+        "evidencia_esperada": [
+            "Políticas contables formales para el departamento de Sistemas.",
+            "Flujo de trabajo para enviar actas de aceptación de software a contabilidad."
+        ],
+        "prueba_tecnica": "Revisión del proceso de entrada en operación (Go-live). Si un software se estrenó en diciembre, la amortización debió iniciar ese mes, no en enero.",
+        "riesgo_asociado": "Corte de cuentas defectuoso, moviendo gastos de un periodo a otro para manipular utilidades."
+    },
+    {
+        "id": "C7-14",
+        "palabra_clave": "Revelación en estados financieros",
+        "norma_numeral": "NIC 38 - Párrafo 118 y NIC 1.",
+        "objetivo_control": "Suministrar notas explícitas a los estados financieros sobre las vidas útiles, compromisos futuros y desarrollos in-house de la entidad.",
+        "evidencia_esperada": [
+            "Anexo de notas a los estados financieros validado por el revisor fiscal.",
+            "Declaración de software pignorado o embargado, si aplica."
+        ],
+        "prueba_tecnica": "Lectura analítica del dictamen financiero anual para confirmar que los grandes desembolsos de TI están explicados de forma transparente para los accionistas.",
+        "riesgo_asociado": "Opinión con salvedades por parte de los auditores externos por ocultar información material sobre la tecnología."
+    },
+    {
+        "id": "C8-01",
+        "palabra_clave": "Objetivos de control",
+        "norma_numeral": "Ley 87 de 1993 (Objetivos del control interno).",
+        "objetivo_control": "Establecer la meta de protección (confidencialidad, integridad, eficacia) que cada procedimiento tecnológico debe garantizar.",
+        "evidencia_esperada": [
+            "Manual de procesos de TI documentado con su objetivo claro.",
+            "Alineación técnica con los estatutos de la compañía."
+        ],
+        "prueba_tecnica": "Cruce de los objetivos del sistema de información con la misión de la empresa, validando si las reglas de negocio están bien codificadas.",
+        "riesgo_asociado": "Desarrollo de aplicativos que no aportan valor ni previenen los errores operativos de la organización."
+    },
+    {
+        "id": "C8-02",
+        "palabra_clave": "Riesgo tecnológico",
+        "norma_numeral": "Decreto 2420 de 2015 (NIA 315).",
+        "objetivo_control": "Identificar y evaluar los impactos financieros que pueden derivarse del uso, dependencia y fallos de los sistemas informáticos.",
+        "evidencia_esperada": [
+            "Mapas de calor de riesgo tecnológico.",
+            "Valoración financiera de la caída de los servidores críticos."
+        ],
+        "prueba_tecnica": "Auditoría analítica sobre la calificación del impacto y la probabilidad asignada a los riesgos de la base de datos.",
+        "riesgo_asociado": "Falta de provisión de recursos o planes de contingencia frente a las amenazas cibernéticas más probables."
+    },
+    {
+        "id": "C8-03",
+        "palabra_clave": "Riesgo operativo",
+        "norma_numeral": "Decreto 2420 de 2015 (Análisis del entorno).",
+        "objetivo_control": "Prevenir fallas en la ejecución diaria de los procesos debido a caídas de red, software defectuoso o errores humanos en sistemas.",
+        "evidencia_esperada": [
+            "Controles de validación de campos en formularios de entrada (evitar errores tipográficos).",
+            "Métricas de reprocesos por fallas de la aplicación."
+        ],
+        "prueba_tecnica": "Ejecución de pruebas de entrada de datos erróneos (Boundary testing) para confirmar que el software bloquea registros incoherentes.",
+        "riesgo_asociado": "Pérdidas operativas, cuellos de botella e ineficiencia por depender de un sistema de información frágil."
+    },
+    {
+        "id": "C8-04",
+        "palabra_clave": "Riesgo de cumplimiento",
+        "norma_numeral": "Decreto 2420 de 2015 (NIA 250 - Consideración de leyes y reglamentos).",
+        "objetivo_control": "Garantizar que la arquitectura de software no viole la legislación vigente (DIAN, SIC, Mintrabajo).",
+        "evidencia_esperada": [
+            "Validación de actualización del algoritmo fiscal de nómina o facturación.",
+            "Conceptos jurídicos aprobando las lógicas del sistema."
+        ],
+        "prueba_tecnica": "Indagación con el departamento de impuestos para verificar si el ERP está calculando correctamente las nuevas tarifas del IVA/Retefuente.",
+        "riesgo_asociado": "Sanciones gubernamentales millonarias por evasión paramétrica o incumplimiento de retenciones por fallas de programación."
+    },
+    {
+        "id": "C8-05",
+        "palabra_clave": "Hallazgos",
+        "norma_numeral": "NIA 265 (Comunicación de deficiencias) / Ley 43 de 1990.",
+        "objetivo_control": "Documentar y reportar las debilidades significativas del sistema informático soportadas con evidencia irrefutable.",
+        "evidencia_esperada": [
+            "Informes preliminares de auditoría con la condición, criterio, causa y efecto.",
+            "Planes de mejoramiento suscritos por los líderes de TI."
+        ],
+        "prueba_tecnica": "Revisión documental de los hallazgos de años anteriores para determinar si los planes de acción técnica realmente cerraron la brecha.",
+        "riesgo_asociado": "Reincidencia en vulnerabilidades críticas por falta de seguimiento formal a las debilidades comunicadas."
+    },
+    {
+        "id": "C8-06",
+        "palabra_clave": "Evidencias",
+        "norma_numeral": "NIA 500 (Evidencia de auditoría) y Ley 527.",
+        "objetivo_control": "Recolectar archivos, logs o configuraciones que sean suficientes y adecuadas para sustentar una opinión de auditoría válida.",
+        "evidencia_esperada": [
+            "Capturas de pantalla con fecha y hora del servidor.",
+            "Exportación de logs en formato original (.csv, .txt, .xml) sin alteraciones."
+        ],
+        "prueba_tecnica": "Generación de hashes MD5/SHA256 de los archivos extraídos por el auditor para garantizar su inmutabilidad en los papeles de trabajo.",
+        "riesgo_asociado": "Nulidad del informe de auditoría por basarse en capturas de pantalla editables, rumores o datos insuficientes."
+    },
+    {
+        "id": "C8-07",
+        "palabra_clave": "Controles preventivos",
+        "norma_numeral": "Ley 87 de 1993 - Art. 2.",
+        "objetivo_control": "Instaurar barreras automáticas en el software que impidan la materialización de un error o fraude antes de que ocurra.",
+        "evidencia_esperada": [
+            "Uso de listas desplegables cerradas en vez de campos de texto libre.",
+            "Validación obligatoria de integridad (Checksum) al subir un archivo."
+        ],
+        "prueba_tecnica": "Intento de carga de un archivo .TXT manipulado en un portal bancario para confirmar el rechazo automático preventivo del sistema.",
+        "riesgo_asociado": "Corrupción masiva de la base de datos por ingreso de basura (Garbage In, Garbage Out)."
+    },
+    {
+        "id": "C8-08",
+        "palabra_clave": "Controles detectivos",
+        "norma_numeral": "Ley 87 de 1993 - Art. 2.",
+        "objetivo_control": "Identificar rápidamente los errores, fraudes o anomalías informáticas después de que han ocurrido.",
+        "evidencia_esperada": [
+            "Reportes automáticos de descuadre diario entre tesorería y el sistema contable.",
+            "Alertas de correo por accesos fuera de horario hábil."
+        ],
+        "prueba_tecnica": "Forzar un descuadre intencional (en entorno de calidad) para validar cuánto tiempo tarda el motor del sistema en disparar la alerta al gerente.",
+        "riesgo_asociado": "Pérdidas prolongadas no descubiertas que agraven el fraude a niveles inmanejables."
+    },
+    {
+        "id": "C8-09",
+        "palabra_clave": "Controles correctivos",
+        "norma_numeral": "Ley 87 de 1993 - Art. 2.",
+        "objetivo_control": "Subsanar y normalizar la operación tras la detección de un evento no deseado o falla técnica en la plataforma.",
+        "evidencia_esperada": [
+            "Procedimientos documentados de Rollback de base de datos.",
+            "Scripts de reprocesamiento masivo de facturación."
+        ],
+        "prueba_tecnica": "Revisión técnica de los scripts de corrección masiva, asegurando que estén controlados y no puedan ejecutarse por personal no autorizado.",
+        "riesgo_asociado": "Afectación de la integridad transaccional (ej. cobros dobles a clientes) por parches improvisados en caliente."
+    },
+    {
+        "id": "C8-10",
+        "palabra_clave": "Matriz de riesgos",
+        "norma_numeral": "Decreto 2420 de 2015 (NIA 315).",
+        "objetivo_control": "Centralizar la evaluación de probabilidad, impacto y mitigación de las fallas lógicas o de hardware que amenacen a la empresa.",
+        "evidencia_esperada": [
+            "Matriz Excel o software GRC actualizada.",
+            "Designación de responsables y fechas límite de tratamiento por riesgo."
+        ],
+        "prueba_tecnica": "Entrevista aleatoria con los dueños de procesos (Process owners) de TI para confirmar si conocen los controles asociados a sus riesgos documentados.",
+        "riesgo_asociado": "Falsa sensación de seguridad al tener riesgos mapeados pero no gestionados ni monitoreados en la realidad."
+    },
+    {
+        "id": "C8-11",
+        "palabra_clave": "Cumplimiento normativo",
+        "norma_numeral": "NIA 250 / Ley 1273 / Ley 1581.",
+        "objetivo_control": "Alinear la arquitectura de software, bases de datos y seguridad física para garantizar el acatamiento total de la ley colombiana.",
+        "evidencia_esperada": [
+            "Conceptos favorables emitidos por auditoría jurídica y de sistemas.",
+            "Inclusión obligatoria de requisitos legales desde la fase de diseño del software."
+        ],
+        "prueba_tecnica": "Inspección de las historias de usuario de los desarrolladores (Jira/Trello) para constatar que incluyen criterios de aceptación legales y de seguridad.",
+        "riesgo_asociado": "Multas paralizantes, intervenciones de la Superintendencia y cesación forzada de operaciones."
+    },
+    {
+        "id": "C8-12",
+        "palabra_clave": "Segregación de funciones",
+        "norma_numeral": "Ley 87 de 1993 / Marco Conceptual NIIF.",
+        "objetivo_control": "Dividir las tareas informáticas conflictivas para impedir que una persona (ej. programador) pueda modificar código, subirlo a producción y autorizar pagos.",
+        "evidencia_esperada": [
+            "Restricción técnica: Los desarrolladores no tienen claves del servidor productivo.",
+            "Matriz de segregación incompatible (SoD) configurada en el ERP."
+        ],
+        "prueba_tecnica": "Extracción de los permisos directos en el servidor SQL de producción, verificando que los desarrolladores solo cuenten con permisos en bases de datos de prueba.",
+        "riesgo_asociado": "Fraude ejecutado, ocultado e indetectable por concentración excesiva de poder tecnológico en un solo administrador."
+    },
+    {
+        "id": "C8-13",
+        "palabra_clave": "Monitoreo continuo",
+        "norma_numeral": "Ley 87 de 1993 - Evaluación independiente.",
+        "objetivo_control": "Utilizar herramientas tecnológicas (CAATs) para auditar grandes volúmenes de transacciones en tiempo real, no solo en muestras estáticas.",
+        "evidencia_esperada": [
+            "Scripts automatizados (SQL, Python, ACL) ejecutándose diariamente para buscar anomalías.",
+            "Dashboards de alertas contables y de seguridad."
+        ],
+        "prueba_tecnica": "Inspección de las reglas de auditoría continua en el SIEM o en los scripts, validando los parámetros de detección de comportamientos atípicos.",
+        "riesgo_asociado": "Auditorías tardías que descubren los fraudes o errores informáticos meses después de que los recursos ya se han perdido."
+    },
+    {
+        "id": "C8-14",
+        "palabra_clave": "Pruebas de auditoría",
+        "norma_numeral": "Decreto 2420 de 2015 (NIA 330).",
+        "objetivo_control": "Diseñar e implementar procedimientos sustantivos y de cumplimiento (ej. recorridos lógicos) para verificar que el sistema hace lo que dice hacer.",
+        "evidencia_esperada": [
+            "Papeles de trabajo digitales con marcas de auditoría.",
+            "Memorias de cálculo y scripts empleados para la revisión masiva de datos."
+        ],
+        "prueba_tecnica": "Re-ejecución (Re-performance) de una transacción clave de negocio por parte del auditor, documentando cada cambio en las tablas de la base de datos.",
+        "riesgo_asociado": "Emisión de una opinión de auditoría infundada que oculte debilidades graves a la gerencia de la compañía."
     }
 ]
