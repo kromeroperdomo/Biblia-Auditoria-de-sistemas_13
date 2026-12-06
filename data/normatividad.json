@@ -179,95 +179,95 @@
         "prueba_tecnica": "Revisión de los Jobs del servidor de base de datos que ejecutan los scripts de eliminación de registros inactivos por más de X años.",
         "riesgo_asociado": "Sobrecarga de almacenamiento (Deuda técnica) y exposición innecesaria de datos antiguos en caso de brecha."
     },
-    {
+{
         "id": "C2-01",
         "palabra_clave": "Confidencialidad",
-        "norma_numeral": "ISO/IEC 27001 - Principio CID",
-        "objetivo_control": "Prevenir que la información caiga en manos de personas, entidades o procesos no autorizados.",
+        "norma_numeral": "Ley 1581 de 2012 - Art. 4 literal g (Principio de Confidencialidad).",
+        "objetivo_control": "Prevenir que la información caiga en manos de personas, entidades o procesos no autorizados según mandato de la SIC.",
         "evidencia_esperada": [
             "Matrices de control de acceso basadas en roles (RBAC).",
             "Políticas de cifrado de discos duros (ej. BitLocker)."
         ],
         "prueba_tecnica": "Intento de acceso a carpetas compartidas confidenciales utilizando las credenciales de un usuario de bajo privilegio.",
-        "riesgo_asociado": "Fuga de información estratégica y daño irreparable a la ventaja competitiva de la empresa."
+        "riesgo_asociado": "Fuga de información y sanciones de la SIC por no garantizar la reserva de los datos."
     },
     {
         "id": "C2-02",
         "palabra_clave": "Integridad",
-        "norma_numeral": "ISO/IEC 27001 - Principio CID",
-        "objetivo_control": "Garantizar que la información sea exacta y completa, evitando alteraciones indebidas.",
+        "norma_numeral": "Ley 527 de 1999 - Art. 9 (Integridad de los mensajes de datos).",
+        "objetivo_control": "Garantizar que la información digital permanezca completa e inalterada para mantener su validez probatoria legal.",
         "evidencia_esperada": [
             "Implementación de funciones Hash para archivos críticos.",
-            "Registros de auditoría (logs) de las operaciones UPDATE y DELETE en BD."
+            "Registros de auditoría (logs) inmutables de operaciones UPDATE y DELETE en BD."
         ],
-        "prueba_tecnica": "Validación de triggers en la base de datos que registren qué usuario modificó un campo, guardando el valor anterior y el nuevo.",
-        "riesgo_asociado": "Toma de decisiones corporativas basadas en datos alterados, corruptos o fraudulentos."
+        "prueba_tecnica": "Validación de triggers en la base de datos que registren qué usuario modificó un campo y el estampado de tiempo (Time stamping).",
+        "riesgo_asociado": "Pérdida del valor jurídico de los registros electrónicos al no poder demostrar su inalterabilidad."
     },
     {
         "id": "C2-03",
         "palabra_clave": "Disponibilidad",
-        "norma_numeral": "ISO/IEC 27001 - Principio CID",
-        "objetivo_control": "Asegurar que los usuarios autorizados tengan acceso a los sistemas e información cuando lo requieran.",
+        "norma_numeral": "Ley 1273 de 2009 - Art. 269D (Daño informático).",
+        "objetivo_control": "Asegurar que la infraestructura proteja la disponibilidad de los datos frente a ataques de denegación o destrucción maliciosa.",
         "evidencia_esperada": [
-            "Arquitectura de servidores en alta disponibilidad (Clúster).",
-            "Monitoreo de red en tiempo real (ej. Zabbix, PRTG)."
+            "Arquitectura de servidores en alta disponibilidad.",
+            "Filtros de mitigación contra ataques DDoS en la red perimetral."
         ],
-        "prueba_tecnica": "Prueba de estrés controlada (Load Testing) a la aplicación principal para verificar que los balanceadores de carga funcionen correctamente.",
-        "riesgo_asociado": "Parálisis operativa, pérdida de ventas y daño a la imagen corporativa por caídas del sistema."
+        "prueba_tecnica": "Prueba de estrés controlada (Load Testing) a la aplicación principal para verificar que los balanceadores de carga protejan la disponibilidad.",
+        "riesgo_asociado": "Parálisis operativa y afectación directa al servicio por la materialización de un delito informático."
     },
     {
         "id": "C2-04",
         "palabra_clave": "Gestión de riesgos",
-        "norma_numeral": "ISO 31000 / ISO/IEC 27005",
-        "objetivo_control": "Identificar, evaluar y mitigar sistemáticamente las vulnerabilidades tecnológicas de la organización.",
+        "norma_numeral": "Decreto 1377 de 2013 - Art. 26 (Principio de Responsabilidad Demostrada).",
+        "objetivo_control": "Demostrar ante las autoridades que la empresa identifica y mitiga proactivamente las vulnerabilidades tecnológicas.",
         "evidencia_esperada": [
             "Matriz de riesgos de TI documentada y valorada.",
-            "Planes de tratamiento de riesgos implementados."
+            "Planes de tratamiento y políticas de seguridad aprobadas."
         ],
-        "prueba_tecnica": "Revisión documental de la matriz frente a un escaneo de vulnerabilidades reciente (Nessus) para ver si los riesgos reales están mapeados.",
-        "riesgo_asociado": "Materialización de amenazas tecnológicas severas sin que exista preparación previa de la entidad."
+        "prueba_tecnica": "Revisión documental de la matriz frente a un escaneo de vulnerabilidades para confirmar la rendición de cuentas (Accountability).",
+        "riesgo_asociado": "Incapacidad para demostrar debida diligencia ante la SIC o la Fiscalía en caso de una brecha cibernética."
     },
     {
         "id": "C2-05",
         "palabra_clave": "Incidentes de seguridad",
-        "norma_numeral": "ISO/IEC 27035",
-        "objetivo_control": "Detectar, reportar y gestionar adecuadamente los eventos que comprometan la seguridad de la información.",
+        "norma_numeral": "Ley 1581 de 2012 - Art. 17 literal k (Deberes de los responsables).",
+        "objetivo_control": "Detectar anomalías y cumplir la obligación legal de reportar violaciones a los códigos de seguridad al RNBD.",
         "evidencia_esperada": [
-            "Plan de respuesta a incidentes (CSIRT).",
-            "Ticketera de reportes de fallos de seguridad."
+            "Plan de respuesta a incidentes formalizado.",
+            "Registros de notificación obligatoria de incidentes ante la SIC."
         ],
-        "prueba_tecnica": "Simulación de un incidente (Tabletop exercise) con la mesa de ayuda para evaluar la escala de respuesta y tiempos del personal de TI.",
-        "riesgo_asociado": "Manejo improvisado de hackeos, resultando en mayor destrucción de datos y evidencias."
+        "prueba_tecnica": "Simulación de un incidente con la mesa de ayuda para evaluar la escala de respuesta y tiempos del reporte legal al Oficial de Datos.",
+        "riesgo_asociado": "Agravamiento de multas regulatorias por ocultamiento o retraso en la notificación obligatoria de incidentes."
     },
     {
         "id": "C2-06",
         "palabra_clave": "Ciberseguridad",
-        "norma_numeral": "NIST CSF / Marco Legal Ley 1273 de 2009",
-        "objetivo_control": "Proteger las redes, dispositivos y datos contra ataques digitales de origen interno o externo.",
+        "norma_numeral": "Ley 1273 de 2009 (Protección de la Información y los Datos).",
+        "objetivo_control": "Desplegar controles técnicos perimetrales e internos para prevenir los delitos catalogados en el Código Penal Colombiano.",
         "evidencia_esperada": [
             "Arquitectura de Firewall perimetral y segmentación de VLANs.",
             "Reportes de sistemas de detección de intrusos (IDS/IPS)."
         ],
-        "prueba_tecnica": "Ejecución de un test de penetración interno (Pentesting) básico para identificar puertos abiertos innecesarios en los servidores.",
-        "riesgo_asociado": "Brechas de seguridad masivas y exposición total de la infraestructura a ciberdelincuentes."
+        "prueba_tecnica": "Ejecución de un test de penetración interno (Pentesting) básico para identificar puertos abiertos susceptibles a acceso abusivo.",
+        "riesgo_asociado": "Materialización de delitos tipificados, exposición total de la red a ciberdelincuentes y afectación judicial."
     },
     {
         "id": "C2-07",
         "palabra_clave": "Malware",
-        "norma_numeral": "ISO/IEC 27002 - Control de software malicioso",
-        "objetivo_control": "Prevenir, detectar y erradicar virus, troyanos y código malicioso en todas las estaciones y servidores.",
+        "norma_numeral": "Ley 1273 de 2009 - Art. 269E (Uso de software malicioso).",
+        "objetivo_control": "Prevenir la introducción, ejecución o distribución de programas informáticos de efectos dañinos tipificados en la ley.",
         "evidencia_esperada": [
             "Consola centralizada de Antivirus/EDR con definiciones actualizadas.",
             "Filtros de contenido y bloqueos de descargas peligrosas."
         ],
-        "prueba_tecnica": "Inspección de la consola del EDR (Endpoint Detection and Response) para asegurar que ninguna estación de trabajo esté sin el agente activo.",
-        "riesgo_asociado": "Infección de la red interna, robo de credenciales y lentitud extrema de los sistemas."
+        "prueba_tecnica": "Inspección de la consola del EDR para asegurar que ninguna estación de trabajo esté vulnerable a la introducción de malware.",
+        "riesgo_asociado": "Infección de la red interna e investigaciones penales si la infraestructura se usa como puente para atacar a terceros."
     },
     {
         "id": "C2-08",
         "palabra_clave": "Ransomware",
-        "norma_numeral": "Ley 1273 (Art. 269A y 269D) / Buenas prácticas NIST",
-        "objetivo_control": "Prevenir el secuestro de datos por cifrado malicioso y asegurar la recuperación sin pagar rescates.",
+        "norma_numeral": "Ley 1273 de 2009 - Art. 269F y 269D (Violación de datos y Daño informático).",
+        "objetivo_control": "Prevenir el secuestro de datos por cifrado malicioso, considerado legalmente como daño y violación de la información.",
         "evidencia_esperada": [
             "Reglas de bloqueo de macros de Office y ejecutables desde correo.",
             "Copias de seguridad inmutables y aisladas de la red (Air-gap)."
@@ -278,98 +278,98 @@
     {
         "id": "C2-09",
         "palabra_clave": "Backup",
-        "norma_numeral": "ISO/IEC 27002 - Copias de seguridad",
-        "objetivo_control": "Asegurar la existencia de réplicas de datos íntegras para restaurar la operación tras una falla crítica.",
+        "norma_numeral": "Ley 527 de 1999 - Art. 12 y Ley 1581 de 2012 (Principio de seguridad).",
+        "objetivo_control": "Asegurar réplicas íntegras de datos para cumplir con el requerimiento legal de conservación y disponibilidad de archivos electrónicos.",
         "evidencia_esperada": [
-            "Políticas de respaldo (frecuencia, retención y regla 3-2-1).",
-            "Logs de éxito o fracaso del software de backups (ej. Veeam)."
+            "Políticas de respaldo documentadas (frecuencia, retención y regla 3-2-1).",
+            "Logs de éxito o fracaso del software de backups."
         ],
-        "prueba_tecnica": "Inspección de los repositorios de respaldo y verificación del cumplimiento de la ventana de backup programada de las bases de datos.",
-        "riesgo_asociado": "Incapacidad para recuperar información tras un daño físico de discos duros o ataque cibernético."
+        "prueba_tecnica": "Inspección de los repositorios de respaldo y verificación del cumplimiento de la ventana de backup programada para bases de datos.",
+        "riesgo_asociado": "Pérdida definitiva del archivo corporativo, derivando en incapacidad de aportar pruebas ante requerimientos judiciales."
     },
     {
         "id": "C2-10",
         "palabra_clave": "Recuperación de desastres",
-        "norma_numeral": "ISO 22301 - DRP",
-        "objetivo_control": "Garantizar que la infraestructura tecnológica principal pueda ser levantada en un sitio alterno tras un desastre.",
+        "norma_numeral": "Decreto 1377 de 2013 (Medidas técnicas de seguridad de la información).",
+        "objetivo_control": "Asegurar infraestructura redundante que impida la adulteración o pérdida definitiva de bases de datos ante desastres mayores.",
         "evidencia_esperada": [
-            "Plan de Recuperación de Desastres (DRP) documentado.",
-            "Actas de simulacros de failover a servidores alternos/cloud."
+            "Plan de Recuperación de Desastres (DRP) alineado a infraestructura local y Cloud.",
+            "Actas de simulacros técnicos de failover."
         ],
-        "prueba_tecnica": "Revisión de las métricas RTO (Tiempo objetivo de recuperación) y RPO (Punto objetivo) en las actas del último simulacro técnico de TI.",
-        "riesgo_asociado": "Quiebra operativa al no poder restaurar los servidores del ERP tras un incendio, terremoto o caída total del datacenter."
+        "prueba_tecnica": "Revisión de las métricas RTO (Tiempo objetivo de recuperación) en las actas del último simulacro técnico de TI.",
+        "riesgo_asociado": "Quiebra operativa al no poder levantar los servicios críticos afectando obligaciones legales y tributarias."
     },
     {
         "id": "C2-11",
         "palabra_clave": "Continuidad del negocio",
-        "norma_numeral": "ISO 22301 - BCP",
-        "objetivo_control": "Asegurar que los procesos críticos del negocio sigan operando, con o sin tecnología temporalmente.",
+        "norma_numeral": "NIC 38 (Deterioro de intangibles) y Ley 1581 (Disponibilidad).",
+        "objetivo_control": "Garantizar la resiliencia operativa y evitar que la caída de los sistemas genere un deterioro financiero de los activos intangibles de TI.",
         "evidencia_esperada": [
-            "Plan de Continuidad del Negocio (BCP) aprobado por gerencia.",
+            "Plan de Continuidad del Negocio (BCP) aprobado.",
             "Análisis de Impacto al Negocio (BIA)."
         ],
-        "prueba_tecnica": "Indagación con líderes de área para verificar si conocen los procedimientos manuales a ejecutar en caso de que el sistema de facturación caiga.",
-        "riesgo_asociado": "Caos organizacional, pérdidas financieras directas e incumplimiento de contratos por interrupción operativa."
+        "prueba_tecnica": "Indagación con líderes de área para verificar si conocen los procedimientos operativos de respaldo manual.",
+        "riesgo_asociado": "Afectación de flujos de caja y deterioro contable del valor en uso del software corporativo al no generar ingresos durante la caída."
     },
     {
         "id": "C2-12",
         "palabra_clave": "Control de accesos",
-        "norma_numeral": "ISO/IEC 27002 - Dominio de Accesos",
-        "objetivo_control": "Garantizar que solo los usuarios legitimados ingresen a la red, sistemas operativos y aplicaciones.",
+        "norma_numeral": "Ley 1273 de 2009 - Art. 269A (Acceso abusivo a un sistema informático).",
+        "objetivo_control": "Desplegar barreras lógicas para que el ingreso no autorizado a la red o bases de datos configure el delito de acceso abusivo.",
         "evidencia_esperada": [
-            "Directorio Activo depurado (sin cuentas de ex-empleados activas).",
-            "Políticas de contraseñas robustas (longitud, complejidad, caducidad)."
+            "Directorio Activo depurado.",
+            "Políticas de contraseñas robustas (longitud, complejidad, MFA)."
         ],
-        "prueba_tecnica": "Extracción de un listado de usuarios del Active Directory y cruce contra la nómina activa de RRHH para detectar cuentas 'fantasma'.",
-        "riesgo_asociado": "Ingreso de ex-empleados o hackers al sistema usando credenciales abandonadas o débiles."
+        "prueba_tecnica": "Extracción de un listado de usuarios del Active Directory y cruce contra la nómina activa de RRHH para detectar cuentas huérfanas.",
+        "riesgo_asociado": "Intrusión facilitada por mala administración, atenuando la responsabilidad legal del atacante por falta de controles perimetrales."
     },
     {
         "id": "C2-13",
         "palabra_clave": "Segregación de funciones",
-        "norma_numeral": "COBIT 2019 / SOX (Buenas prácticas)",
-        "objetivo_control": "Evitar que una misma persona tenga permisos suficientes para cometer y ocultar un fraude informático.",
+        "norma_numeral": "NIIF - Control Interno Contable (NIC 8 y Marco Conceptual).",
+        "objetivo_control": "Garantizar la fiabilidad de la información financiera evitando que un mismo usuario en el ERP pueda autorizar, ejecutar y registrar un gasto.",
         "evidencia_esperada": [
-            "Matriz de roles y perfiles del ERP.",
-            "Separación física y lógica entre entornos de Desarrollo y Producción."
+            "Matriz de roles, perfiles y permisos lógicos en el ERP financiero.",
+            "Separación estricta de credenciales entre desarrollo, calidad y producción."
         ],
-        "prueba_tecnica": "Revisión en el ERP para asegurar que el usuario que aprueba compras no tenga también los permisos para crear proveedores en el sistema.",
-        "riesgo_asociado": "Fraude interno estructurado, desfalco económico y corrupción de bases de datos productivas por desarrolladores."
+        "prueba_tecnica": "Revisión en el sistema contable para asegurar que el usuario que aprueba pagos no posea permisos para crear o editar proveedores.",
+        "riesgo_asociado": "Fraude financiero interno y reportes a la DIAN distorsionados por manipulación malintencionada."
     },
     {
         "id": "C2-14",
         "palabra_clave": "Evidencia digital",
-        "norma_numeral": "Ley 527 de 1999 (Art. 10)",
-        "objetivo_control": "Garantizar que los registros informáticos sirvan como prueba legal válida asegurando su inalterabilidad.",
+        "norma_numeral": "Ley 527 de 1999 - Art. 10 (Admisibilidad y fuerza probatoria).",
+        "objetivo_control": "Asegurar que los registros lógicos, logs y correos cumplan los criterios técnicos para ser presentados como prueba legal válida.",
         "evidencia_esperada": [
-            "Servidores de logs centralizados (Syslog).",
-            "Sellos de tiempo (Time stamping) en correos y transacciones."
+            "Servidores de logs centralizados (Syslog) inmutables.",
+            "Sellos de tiempo (Time stamping) sincronizados."
         ],
         "prueba_tecnica": "Validación de la sincronización de relojes (NTP) en todos los servidores para asegurar que las marcas de tiempo sean exactas legalmente.",
-        "riesgo_asociado": "Rechazo de logs en procesos penales o disciplinarios por sospecha de alteración."
+        "riesgo_asociado": "Inadmisión de los logs de auditoría por parte de jueces en procesos judiciales o disciplinarios."
     },
     {
         "id": "C2-15",
         "palabra_clave": "Trazabilidad",
-        "norma_numeral": "ISO/IEC 27002 / COBIT 2019",
-        "objetivo_control": "Asegurar que todas las transacciones financieras o de configuración puedan rastrearse hasta su autor.",
+        "norma_numeral": "Ley 527 de 1999 (Inalterabilidad y rastreo de mensajes de datos).",
+        "objetivo_control": "Asegurar que todas las transacciones generadas en sistemas de información puedan rastrearse inequívocamente hasta su autor.",
         "evidencia_esperada": [
-            "Logs transaccionales habilitados en la base de datos.",
-            "Prohibición documentada y técnica del uso de cuentas genéricas (ej. admin, root)."
+            "Logs transaccionales habilitados a nivel de motor de base de datos.",
+            "Prohibición técnica del uso de cuentas genéricas (ej. admin, caja1)."
         ],
-        "prueba_tecnica": "Inspección de las tablas maestras para verificar que toda operación incluye los campos 'Creado_Por', 'Modificado_Por' y 'Fecha'.",
-        "riesgo_asociado": "Imposibilidad de realizar auditorías forenses y determinar culpables en caso de fraude."
+        "prueba_tecnica": "Inspección de tablas maestras para verificar que las sentencias DML (Insert/Update) incluyen campos de auditoría como 'Usuario' y 'Timestamp'.",
+        "riesgo_asociado": "Imposibilidad de realizar auditorías forenses exitosas para determinar responsables de fugas o fraudes."
     },
     {
         "id": "C2-16",
         "palabra_clave": "Auditoría de logs",
-        "norma_numeral": "ISO/IEC 27002 - Registro y supervisión",
-        "objetivo_control": "Registrar, centralizar y proteger los archivos de actividad de los sistemas para detectar anomalías tempranas.",
+        "norma_numeral": "Ley 1273 de 2009 (Preservación de evidencia ante delitos informáticos).",
+        "objetivo_control": "Proteger los archivos de actividad del sistema para evitar que los cibercriminales borren su rastro de intrusión.",
         "evidencia_esperada": [
-            "Implementación de soluciones SIEM (Security Information and Event Management).",
-            "Protección de solo-lectura sobre las carpetas que almacenan los logs."
+            "Implementación de soluciones SIEM para alertas tempranas.",
+            "Restricción de escritura/borrado sobre el repositorio de logs."
         ],
-        "prueba_tecnica": "Intento de modificación o borrado de un archivo de log desde la cuenta de un administrador de base de datos para confirmar restricciones de sistema.",
-        "riesgo_asociado": "Borrado de huellas por parte de atacantes tras comprometer un servidor."
+        "prueba_tecnica": "Intento de modificación o borrado de un archivo de log desde la cuenta de un administrador de red para confirmar restricciones WORM.",
+        "riesgo_asociado": "Destrucción de la cadena de custodia probatoria impidiendo la judicialización de atacantes informáticos."
     },
     {
         "id": "C3-01",
