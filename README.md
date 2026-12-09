@@ -5,7 +5,7 @@ Aplicación web progresiva (PWA) de consulta rápida diseñada exclusivamente pa
 ## Enlace de Despliegue 
  [Haz clic aquí para ver la aplicación en vivo](https://kromeroperdomo.github.io/Biblia-Auditoria-de-sistemas_13/)
 ## Alcance y Funcionalidades
-*   **Índice Interactivo:** Panel de consulta con 25 palabras clave estratégicas divididas en 5 dominios (Privacidad, Delitos Informáticos, Comercio Electrónico, Propiedad Intelectual y NIIF).
+*   **Índice Interactivo:** Panel de consulta con palabras clave estratégicas divididas en dominios.
 *   **Búsqueda Dinámica:** Motor de búsqueda relacional que filtra en tiempo real las fichas normativas sin necesidad de recargar la página.
 *   **Fichas Ejecutivas:** Tarjetas de auditoría sintetizadas que exponen la norma, el objetivo de control, la evidencia esperada, la prueba técnica recomendada y el riesgo asociado.
 *   **Modo Offline:** Arquitectura PWA que permite la consulta de la base de datos normativa en entornos sin conexión a internet.
